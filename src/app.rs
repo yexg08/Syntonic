@@ -92,6 +92,15 @@ pub struct ScrollRoute {
 }
 
 impl ScrollRoute {
+    /// Puts what was just placed for `pane` ahead of the panes it covers.
+    pub fn raise(&self, pane: ScrollPane) {
+        let mut placing = self.placing.lock().unwrap_or_else(|p| p.into_inner());
+        if let Some(index) = placing.iter().rposition(|(placed, _)| *placed == pane) {
+            let entry = placing.remove(index);
+            placing.insert(0, entry);
+        }
+    }
+
     /// Records where `pane` is drawn this frame.
     pub fn place(&self, pane: ScrollPane, rect: egui::Rect) {
         self.placing
@@ -11815,7 +11824,16 @@ impl App {
                     to_phone: to_phone.unwrap_or(self.account().settings.save_contacts_to_phone),
                 });
             }
-            Action::ToggleSidebar => self.sidebar_visible = !self.sidebar_visible,
+            Action::ToggleSidebar => {
+                if self.settings.skin.active() {
+                    // pins the list in place or hides it in the drawer
+                    self.settings.skin.drawer = !self.settings.skin.drawer;
+                    self.sidebar_visible = true;
+                    self.mark_settings_dirty();
+                } else {
+                    self.sidebar_visible = !self.sidebar_visible;
+                }
+            }
             Action::SetChatFilter(filter) => {
                 if self.locked_folder {
                     self.close_locked_folder();

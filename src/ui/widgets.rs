@@ -1558,6 +1558,10 @@ pub fn highlight_card(ui: &Ui, palette: &Palette, card: Rect, color: Color32) {
         } else {
             palette.tint(theme::TINT_HOVER)
         };
+        // a list with gliding plates takes the highlight from here
+        if super::glide::report(ui.ctx(), color == palette.surface_active, card) {
+            return;
+        }
         let radius = CornerRadius::same(palette.skin.radius.min(18));
         ui.painter().rect_filled(card, radius, fill);
         return;

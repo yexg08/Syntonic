@@ -64,6 +64,10 @@ pub struct Skin {
     pub gap: u8,
     /// How strong the coloured light behind the cards is.
     pub glow: f32,
+    /// Panels touch each other instead of floating apart.
+    pub joined: bool,
+    /// The chat list stays hidden until the pointer comes near.
+    pub drawer: bool,
 }
 
 impl Default for Skin {
@@ -102,6 +106,8 @@ impl Skin {
         radius: 18,
         gap: 10,
         glow: 0.5,
+        joined: true,
+        drawer: true,
     };
     /// The theme's own look: its colours are only the starting point for
     /// someone who picks another surface from here.
@@ -122,9 +128,11 @@ impl Skin {
         radius: 16,
         gap: 8,
         glow: 0.2,
+        joined: true,
+        drawer: true,
     };
     pub const GRAFITO: Skin = Skin {
-        surface: Surface::Solid,
+        surface: Surface::Glass,
         back: [0x0c, 0x0d, 0x0f],
         glow_a: [0xff, 0xb5, 0x47],
         glow_b: [0x4a, 0x4e, 0x57],
@@ -132,13 +140,15 @@ impl Skin {
         panel: [0x1b, 0x1d, 0x21],
         bubble_out: [0x5a, 0x43, 0x20],
         bubble_in: [0x26, 0x29, 0x2f],
-        opacity: 1.0,
+        opacity: 0.66,
         radius: 14,
         gap: 8,
-        glow: 0.0,
+        glow: 0.35,
+        joined: true,
+        drawer: true,
     };
     pub const PAPEL: Skin = Skin {
-        surface: Surface::Solid,
+        surface: Surface::Glass,
         back: [0xe4, 0xde, 0xd2],
         glow_a: [0x3b, 0x35, 0xe0],
         glow_b: [0xff, 0x4f, 0x7b],
@@ -146,13 +156,15 @@ impl Skin {
         panel: [0xfa, 0xf8, 0xf4],
         bubble_out: [0xda, 0xd7, 0xff],
         bubble_in: [0xee, 0xea, 0xe1],
-        opacity: 1.0,
+        opacity: 0.7,
         radius: 20,
         gap: 12,
-        glow: 0.0,
+        glow: 0.3,
+        joined: true,
+        drawer: true,
     };
     pub const NEON: Skin = Skin {
-        surface: Surface::Neon,
+        surface: Surface::Glass,
         back: [0x05, 0x06, 0x0f],
         glow_a: [0x00, 0xe5, 0xff],
         glow_b: [0xff, 0x2b, 0xd6],
@@ -164,6 +176,8 @@ impl Skin {
         radius: 10,
         gap: 10,
         glow: 0.25,
+        joined: true,
+        drawer: true,
     };
     pub const ATARDECER: Skin = Skin {
         surface: Surface::Glass,
@@ -178,6 +192,8 @@ impl Skin {
         radius: 22,
         gap: 12,
         glow: 0.5,
+        joined: true,
+        drawer: true,
     };
 
     /// Whether this look replaces the theme's.
@@ -270,6 +286,9 @@ impl Skin {
         if !self.active() {
             return frame;
         }
+        if self.joined {
+            return frame;
+        }
         let gap = i8::try_from(self.gap.min(40) / 2).unwrap_or(4);
         frame
             .outer_margin(Margin::same(gap))
@@ -287,15 +306,17 @@ impl Skin {
             back
         };
         painter.rect_filled(rect, 0.0, base);
-        let strength = self.glow.clamp(0.0, 1.0);
+        let strength = (self.glow * 1.3).clamp(0.0, 1.0);
         if strength <= 0.0 {
             return;
         }
         let reach = rect.width().max(rect.height());
         for (color, x, y, size) in [
-            (self.glow_a, 0.08, 0.04, 0.62),
-            (self.glow_b, 0.96, 0.98, 0.62),
-            (self.accent, 0.82, 0.0, 0.34),
+            (self.glow_a, 0.08, 0.04, 0.55),
+            (self.glow_b, 0.98, 0.94, 0.55),
+            (self.accent, 0.84, 0.0, 0.30),
+            (self.glow_a, 0.68, 0.64, 0.28),
+            (self.glow_b, 0.40, 0.22, 0.22),
         ] {
             let center = pos2(
                 rect.left() + rect.width() * x,
@@ -313,8 +334,8 @@ impl Skin {
         let radius = CornerRadius::same(self.radius.clamp(4, 20));
         let (fill, edge) = match self.surface {
             Surface::Glass | Surface::Blur => (
-                fill.gamma_multiply(0.9),
-                Stroke::new(1.0, palette.text.gamma_multiply(0.1)),
+                fill.gamma_multiply(0.7),
+                Stroke::new(1.0, palette.text.gamma_multiply(0.18)),
             ),
             Surface::Neon => (fill, Stroke::new(1.0, palette.accent.gamma_multiply(0.45))),
             Surface::Classic | Surface::Solid => (fill, Stroke::NONE),
@@ -331,7 +352,7 @@ fn light(center: Pos2, radius: f32, color: Color32) -> Shape {
     const SIDES: u32 = 48;
     let mut mesh = Mesh::default();
     mesh.colored_vertex(center, color);
-    for (distance, shade) in [(0.45, color.gamma_multiply(0.5)), (1.0, Color32::TRANSPARENT)] {
+    for (distance, shade) in [(0.55, color.gamma_multiply(0.7)), (1.0, Color32::TRANSPARENT)] {
         for side in 0..SIDES {
             let angle = side as f32 / SIDES as f32 * std::f32::consts::TAU;
             mesh.colored_vertex(

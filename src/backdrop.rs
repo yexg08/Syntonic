@@ -79,7 +79,7 @@ mod platform {
     use raw_window_handle::{HasWindowHandle, RawWindowHandle};
     use windows::Win32::Foundation::HWND;
     use windows::Win32::Graphics::Dwm::{
-        DWMSBT_MAINWINDOW, DWMSBT_NONE, DWMSBT_TRANSIENTWINDOW, DWMWA_SYSTEMBACKDROP_TYPE,
+        DWMSBT_MAINWINDOW, DWMSBT_NONE, DWMSBT_TRANSIENTWINDOW, DWMWA_CAPTION_COLOR, DWMWA_SYSTEMBACKDROP_TYPE,
         DWMWA_USE_IMMERSIVE_DARK_MODE, DwmExtendFrameIntoClientArea, DwmSetWindowAttribute,
     };
     use windows::Win32::UI::Controls::MARGINS;
@@ -95,6 +95,42 @@ mod platform {
     /// Windows accepted it, so DWM is asked only when something changes.
     static APPLIED: Mutex<Option<(isize, bool, bool, bool, bool)>> = Mutex::new(None);
 
+    /// The title bar colour last given to a window.
+    static CAPTION: Mutex<Option<(isize, u32)>> = Mutex::new(None);
+
+    /// Tints Windows' own title bar like the glass under it (Windows 11).
+    fn caption(hwnd: HWND, window: isize, palette: &crate::theme::Palette) {
+        // the value DWM reads as "your own colour"
+        const DEFAULT: u32 = 0xFFFF_FFFF;
+        let color = if palette.skin.active() {
+            let glow = egui::Color32::from_rgb(
+                palette.skin.glow_a[0],
+                palette.skin.glow_a[1],
+                palette.skin.glow_a[2],
+            );
+            let tint = crate::theme::blend(palette.window, glow, palette.skin.glow * 0.45);
+            // DWM takes the channels as blue, green, red
+            u32::from(tint.r()) | u32::from(tint.g()) << 8 | u32::from(tint.b()) << 16
+        } else {
+            DEFAULT
+        };
+        let mut last = CAPTION.lock().unwrap_or_else(|p| p.into_inner());
+        if *last == Some((window, color)) {
+            return;
+        }
+        // SAFETY: a live window of this process, on its own thread; the
+        // value is a plain number of the size DWM expects.
+        unsafe {
+            let _ = DwmSetWindowAttribute(
+                hwnd,
+                DWMWA_CAPTION_COLOR,
+                (&raw const color).cast(),
+                size_of::<u32>() as u32,
+            );
+        }
+        *last = Some((window, color));
+    }
+
     pub fn apply(frame: &eframe::Frame, palette: &crate::theme::Palette, wanted: bool) -> bool {
         let Ok(handle) = frame.window_handle() else {
             return false;
@@ -103,6 +139,7 @@ mod platform {
             return false;
         };
         let hwnd = HWND(handle.hwnd.get() as *mut _);
+        caption(hwnd, handle.hwnd.get(), palette);
         // acrylic blurs the desktop (the frosted look) while mica only tints it
         let acrylic = palette.skin.sees_desktop();
         let key = (handle.hwnd.get(), wanted, palette.dark, acrylic);

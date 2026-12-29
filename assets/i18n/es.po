@@ -7032,3 +7032,9 @@ msgstr "Separación entre paneles"
 
 msgid "Glow strength"
 msgstr "Intensidad de la luz"
+
+msgid "Joined panels"
+msgstr "Paneles unidos"
+
+msgid "Hidden chat list"
+msgstr "Lista de chats escondida"

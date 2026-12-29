@@ -66,6 +66,9 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
         });
 
         ui.add_space(10.0);
+        ui.checkbox(&mut skin.joined, gettext(locale, "Joined panels").as_ref());
+        ui.checkbox(&mut skin.drawer, gettext(locale, "Hidden chat list").as_ref());
+        ui.add_space(10.0);
         slider(
             ui,
             &palette,

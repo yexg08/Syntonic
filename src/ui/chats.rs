@@ -44,9 +44,16 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
     }
     // Separate the panel from the conversation, as the header's line does.
     // cards are already apart from each other
-    if !palette.skin.active() {
+    if !palette.skin.active() || palette.skin.joined {
         widgets::paint_edge_beside(ui, &palette, response.response.rect, app.locale.rtl());
     }
+}
+
+/// The chat list without a panel of its own, for the drawer.
+pub(super) fn contents(app: &mut App, ui: &mut egui::Ui) {
+    search_keyboard(app, ui);
+    header(app, ui);
+    body(app, ui);
 }
 
 /// The chat list across the whole window, when the window is too narrow to
@@ -1434,6 +1441,11 @@ fn list(app: &mut App, ui: &mut egui::Ui) {
                 egui::style::ScrollAnimation::none(),
             );
         }
+        let pitch = row_height + ui.spacing().item_spacing.y;
+        let glide = palette
+            .skin
+            .active()
+            .then(|| super::glide::begin(ui, ui.cursor().top() - range.start as f32 * pitch));
         for index in range {
             let chat = &app.chats[order[index]].clone();
             // Key by chat so an open menu survives list reordering.
@@ -1450,6 +1462,9 @@ fn list(app: &mut App, ui: &mut egui::Ui) {
             if response.clicked() && !app.show_archived {
                 app.actions.push(Action::KeepUnread(chat.id.clone()));
             }
+        }
+        if let Some(glide) = glide {
+            glide.finish(ui, &palette);
         }
     });
     if !copy {

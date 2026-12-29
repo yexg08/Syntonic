@@ -238,7 +238,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui, hidden: bool) {
     // this narrow width, and it would save it as the list's width.
     let panel = super::start_panel(app.locale, "chat-rail")
         .resizable(false)
-        .exact_size(if palette.skin.active() {
+        .exact_size(if palette.skin.active() && !palette.skin.joined {
             WIDTH + f32::from(palette.skin.gap)
         } else {
             WIDTH

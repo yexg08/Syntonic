@@ -10,6 +10,8 @@ pub mod chats;
 pub mod communities;
 pub mod conversation;
 pub mod dialogs;
+mod drawer;
+mod glide;
 pub(crate) mod focus;
 mod glass;
 pub mod image_editor;
@@ -203,8 +205,10 @@ fn main_view(app: &mut App, ui: &mut egui::Ui, list_only: bool) {
     // too little room for it and the conversation, the list and the rail
     // step aside while the panel is open. The Calls tab's history needs the
     // full list pane: only the chats collapse into the rail's avatars.
-    let full_list = app.sidebar_mode() == SidebarDisplayMode::Expanded
-        || matches!(app.page, Page::Calls | Page::Updates | Page::Communities);
+    let drawer = drawer::wanted(app) && !narrow(ui.ctx());
+    let full_list = !drawer
+        && (app.sidebar_mode() == SidebarDisplayMode::Expanded
+            || matches!(app.page, Page::Calls | Page::Updates | Page::Communities));
     let mut list_width = chats::compact_width(ui.ctx());
     if full_list {
         list_width += app.settings.sidebar_width;
@@ -215,11 +219,12 @@ fn main_view(app: &mut App, ui: &mut egui::Ui, list_only: bool) {
         title_strip(app, ui);
     }
     if !narrow(ui.ctx()) && !crowded {
-        rail::show(app, ui, !full_list);
+        rail::show(app, ui, !full_list && !drawer);
         if full_list {
             chats::show(app, ui);
         }
     }
+    let beside_rail = ui.available_rect_before_wrap();
     let search_overlay = pane::show(app, ui);
     let info_overlay = info::show(app, ui);
     egui::CentralPanel::default()
@@ -258,6 +263,9 @@ fn main_view(app: &mut App, ui: &mut egui::Ui, list_only: bool) {
     }
     if let Some(region) = info_overlay {
         info::show_overlay(app, ui.ctx(), region);
+    }
+    if drawer && !crowded {
+        drawer::show(app, ui, beside_rail);
     }
 }
 
@@ -376,7 +384,8 @@ fn central_background(app: &App) -> egui::Color32 {
     let conversation = app.current_chat().is_some()
         && matches!(app.page, Page::Chats | Page::Calls | Page::Communities);
     if app.palette.skin.active() {
-        return app.palette.skin.card_fill(app.palette.chat);
+        // thinner than the other panels so the lights show through
+        return app.palette.skin.card_fill(app.palette.chat).gamma_multiply(0.7);
     }
     if (conversation || chats) && app.palette.vibrant() {
         // The conversation paints its own translucent background.
