@@ -23,11 +23,12 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
         .default_size(app.settings.sidebar_width)
         .size_range(260.0..=520.0)
         .show_separator_line(false)
-        .frame(
+        .frame(palette.skin.card(
+            &palette,
             Frame::new()
                 .fill(palette.sidebar())
                 .inner_margin(Margin::ZERO),
-        );
+        ));
     let response = panel.show(ui, |ui| {
         // With no search under it, the Updates header meets its rows.
         if app.page == Page::Updates {
@@ -42,7 +43,10 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
         app.actions.push(Action::SettingsChanged);
     }
     // Separate the panel from the conversation, as the header's line does.
-    widgets::paint_edge_beside(ui, &palette, response.response.rect, app.locale.rtl());
+    // cards are already apart from each other
+    if !palette.skin.active() {
+        widgets::paint_edge_beside(ui, &palette, response.response.rect, app.locale.rtl());
+    }
 }
 
 /// The chat list across the whole window, when the window is too narrow to
@@ -52,7 +56,16 @@ pub fn full_show(app: &mut App, ui: &mut egui::Ui) {
     let palette = app.palette;
     super::rail::show(app, ui, false);
     egui::CentralPanel::default()
-        .frame(Frame::new().fill(palette.panel).inner_margin(Margin::ZERO))
+        .frame(palette.skin.card(
+            &palette,
+            Frame::new()
+                .fill(if palette.skin.active() {
+                    palette.sidebar()
+                } else {
+                    palette.panel
+                })
+                .inner_margin(Margin::ZERO),
+        ))
         .show(ui, |ui| {
             egui::Panel::top("narrow-chat-header")
                 .show_separator_line(false)

@@ -462,7 +462,7 @@ fn run() -> eframe::Result<()> {
             // later.
             let transparent = lease.peek(|app: &app::App| {
                 zapfast::backdrop::transparent_window(
-                    app.palette.vibrant(),
+                    app.palette.see_desktop(),
                     app.palette.window.a() < 255,
                 )
             });
@@ -968,7 +968,7 @@ impl Shell {
             egui::Popup::open_id(ui.ctx(), popup);
         }
         app.frame_ui(ui);
-        #[cfg(target_os = "macos")]
+        #[cfg(any(target_os = "macos", windows))]
         app.match_window_transparency(ui.ctx(), self.transparent);
         let startups: Vec<_> = app
             .accounts

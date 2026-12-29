@@ -6975,3 +6975,60 @@ msgstr "Tomar foto (Intro)"
 
 #~ msgid "Next pinned message"
 #~ msgstr "Siguiente mensaje fijado"
+
+msgid "Looks"
+msgstr "Apariencias"
+
+msgid "Style"
+msgstr "Estilo"
+
+msgid "Classic"
+msgstr "Clásico"
+
+msgid "Solid"
+msgstr "Sólido"
+
+msgid "Glass"
+msgstr "Cristal"
+
+msgid "Frosted"
+msgstr "Difuminado"
+
+msgid "Neon"
+msgstr "Neón"
+
+msgid "Colors"
+msgstr "Colores"
+
+msgid "Accent"
+msgstr "Color principal"
+
+msgid "Background"
+msgstr "Fondo"
+
+msgid "Panels"
+msgstr "Paneles"
+
+msgid "Your bubbles"
+msgstr "Tus burbujas"
+
+msgid "Their bubbles"
+msgstr "Sus burbujas"
+
+msgid "First glow"
+msgstr "Primera luz"
+
+msgid "Second glow"
+msgstr "Segunda luz"
+
+msgid "Panel opacity"
+msgstr "Opacidad de paneles"
+
+msgid "Corner radius"
+msgstr "Redondez"
+
+msgid "Spacing between panels"
+msgstr "Separación entre paneles"
+
+msgid "Glow strength"
+msgstr "Intensidad de la luz"

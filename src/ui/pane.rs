@@ -122,7 +122,16 @@ pub(super) fn docked(
     .default_size(wanted)
     .size_range(min..=max)
     .show_separator_line(false)
-    .frame(Frame::new().fill(palette.panel).inner_margin(Margin::ZERO))
+    .frame(palette.skin.card(
+        &palette,
+        Frame::new()
+            .fill(if palette.skin.active() {
+                palette.sidebar()
+            } else {
+                palette.panel
+            })
+            .inner_margin(Margin::ZERO),
+    ))
     .show(ui, |ui| contents(app, ui));
     let rect = response.response.rect;
     ui.painter().vline(

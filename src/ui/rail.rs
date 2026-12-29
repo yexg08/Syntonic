@@ -238,16 +238,23 @@ pub fn show(app: &mut App, ui: &mut egui::Ui, hidden: bool) {
     // this narrow width, and it would save it as the list's width.
     let panel = super::start_panel(app.locale, "chat-rail")
         .resizable(false)
-        .exact_size(WIDTH)
+        .exact_size(if palette.skin.active() {
+            WIDTH + f32::from(palette.skin.gap)
+        } else {
+            WIDTH
+        })
         .show_separator_line(false)
         .frame(
-            Frame::new()
-                .fill(if title_bar {
-                    egui::Color32::TRANSPARENT
-                } else {
-                    palette.rail()
-                })
-                .inner_margin(Margin::ZERO),
+            palette.skin.card(
+                &palette,
+                Frame::new()
+                    .fill(if title_bar {
+                        egui::Color32::TRANSPARENT
+                    } else {
+                        palette.rail()
+                    })
+                    .inner_margin(Margin::ZERO),
+            ),
         );
     let response = panel.show(ui, |ui| {
         if title_bar {

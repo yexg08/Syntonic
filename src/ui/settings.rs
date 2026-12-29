@@ -438,6 +438,14 @@ fn sections(app: &App) -> Vec<Section> {
     let palette = app.palette;
 
     let mut appearance = Section::new(translated(locale, "Appearance"));
+    appearance.block(
+        vec![
+            translated(locale, "Looks"),
+            translated(locale, "Style"),
+            translated(locale, "Colors"),
+        ],
+        |ui, app| super::skins::show(app, ui),
+    );
     let status = app
         .custom_themes
         .status(app.settings.custom_theme.as_deref());
@@ -1805,7 +1813,11 @@ fn section(
     Frame::new()
         .fill(theme::blend(palette.panel, palette.surface, 0.5))
         .stroke(Stroke::new(1.0, palette.outline))
-        .corner_radius(CornerRadius::same(theme::RADIUS + 2))
+        .corner_radius(if palette.skin.active() {
+            palette.skin.corner()
+        } else {
+            CornerRadius::same(theme::RADIUS + 2)
+        })
         // Every row ends with its own gap, so the bottom margin is smaller.
         .inner_margin(Margin {
             left: 20,

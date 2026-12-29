@@ -59,6 +59,7 @@ pub mod sounds;
 pub mod sticker_meta;
 pub mod sticker_search;
 pub mod target;
+pub mod skin;
 pub mod theme;
 pub mod timestretch;
 pub mod tls;

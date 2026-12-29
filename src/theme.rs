@@ -68,6 +68,9 @@ pub struct Palette {
     /// WhatsApp's: only the built-in Messages palettes choose another.
     #[serde(skip)]
     pub bubbles: BubbleStyle,
+    /// The look that drew this palette, classic for the themes' own.
+    #[serde(skip)]
+    pub skin: crate::skin::Skin,
 }
 
 /// The shape of message bubbles.
@@ -111,6 +114,7 @@ impl Palette {
             read: Color32::from_rgb(0x53, 0xbd, 0xeb),
             focus: None,
             bubbles: BubbleStyle::WhatsApp,
+            skin: crate::skin::Skin::CLASSIC,
         }
     }
 
@@ -146,6 +150,7 @@ impl Palette {
             read: Color32::from_rgb(0x64, 0xd2, 0xff),
             focus: None,
             bubbles: BubbleStyle::Messages,
+            skin: crate::skin::Skin::CLASSIC,
         }
     }
 
@@ -179,6 +184,7 @@ impl Palette {
             read: Color32::from_rgb(0x00, 0x66, 0xcc),
             focus: None,
             bubbles: BubbleStyle::Messages,
+            skin: crate::skin::Skin::CLASSIC,
         }
     }
 
@@ -213,6 +219,7 @@ impl Palette {
             read: Color32::from_rgb(0x02, 0x7e, 0xb5),
             focus: None,
             bubbles: BubbleStyle::WhatsApp,
+            skin: crate::skin::Skin::CLASSIC,
         }
     }
 
@@ -236,13 +243,20 @@ impl Palette {
     /// pills and tints, on every platform. Whether the desktop also shows
     /// through the window is [`crate::backdrop::active`].
     pub fn vibrant(&self) -> bool {
-        self.bubbles == BubbleStyle::Messages
+        self.bubbles == BubbleStyle::Messages || self.skin.active()
+    }
+
+    /// Whether the window should let the desktop show through.
+    pub fn see_desktop(&self) -> bool {
+        self.bubbles == BubbleStyle::Messages || self.skin.sees_desktop()
     }
 
     /// The chat list's background. Over a window's material it only darkens
     /// it a little; without one, it is the panel's own colour.
     pub fn sidebar(&self) -> Color32 {
-        if self.vibrant() && crate::backdrop::active() {
+        if self.skin.active() {
+            self.skin.card_fill(self.panel)
+        } else if self.vibrant() && crate::backdrop::active() {
             self.panel.gamma_multiply(SIDEBAR_TINT)
         } else {
             self.panel
@@ -703,8 +717,14 @@ pub fn apply(ctx: &egui::Context, palette: &Palette) {
     visuals.selection.bg_fill = palette.accent.gamma_multiply(0.35);
     visuals.selection.stroke = Stroke::new(FOCUS_STROKE_WIDTH, palette.focus());
     visuals.window_stroke = Stroke::new(1.0, palette.outline);
-    visuals.window_corner_radius = CornerRadius::same(RADIUS + 2);
-    visuals.menu_corner_radius = CornerRadius::same(RADIUS);
+    let (window_radius, menu_radius) = if palette.skin.active() {
+        let radius = palette.skin.radius.min(18);
+        (radius, radius.min(12))
+    } else {
+        (RADIUS + 2, RADIUS)
+    };
+    visuals.window_corner_radius = CornerRadius::same(window_radius);
+    visuals.menu_corner_radius = CornerRadius::same(menu_radius);
     visuals.window_shadow = palette.modal_shadow();
     visuals.popup_shadow = palette.float_shadow();
     let corner = CornerRadius::same(RADIUS_SMALL + 2);

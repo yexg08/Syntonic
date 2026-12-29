@@ -1551,6 +1551,17 @@ pub fn row_card(row: Rect) -> Rect {
 /// The card `row_highlight` paints, over `card` itself: the rail's lit and
 /// hovered plates look as the selected and hovered chat rows do.
 pub fn highlight_card(ui: &Ui, palette: &Palette, card: Rect, color: Color32) {
+    if palette.skin.active() {
+        // the selected row takes the accent and the hovered one a light tint
+        let fill = if color == palette.surface_active {
+            palette.accent.gamma_multiply(0.24)
+        } else {
+            palette.tint(theme::TINT_HOVER)
+        };
+        let radius = CornerRadius::same(palette.skin.radius.min(18));
+        ui.painter().rect_filled(card, radius, fill);
+        return;
+    }
     let radius = CornerRadius::same(theme::RADIUS + 2);
     // Over a vibrant window's material, a flat tint: the selected row
     // stronger than the one under the pointer.
@@ -1875,6 +1886,9 @@ pub fn bubble_shape(
     pixels_per_point: f32,
     screen: egui::Rangef,
 ) -> egui::Shape {
+    if palette.skin.active() {
+        return palette.skin.bubble(palette, rect, fill);
+    }
     if palette.bubbles == theme::BubbleStyle::Messages {
         // Your own balloons run from the palette's colour at the top of the
         // view to a deeper one at its bottom, as ChatKit's dynamic gradient

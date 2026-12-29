@@ -488,6 +488,8 @@ pub struct Settings {
     /// Download attachments when they enter view instead of on click.
     #[serde(alias = "auto_download_images")]
     pub auto_download: bool,
+    /// The look chosen in Settings > Appearance, for every account.
+    pub skin: crate::skin::Skin,
     /// Show the default doodle wallpaper behind conversations.
     pub show_wallpaper: bool,
     /// Colour selected in the wallpaper picker.
@@ -716,6 +718,7 @@ impl Default for Settings {
             custom_theme: None,
             custom_theme_cache: None,
             system_theme_cache: None,
+            skin: crate::skin::Skin::AURORA,
             theme_written: Written::default(),
             zoom: 1.0,
             sidebar_width: 300.0,
@@ -794,6 +797,16 @@ impl Settings {
     /// The wallpaper colour for `palette`, with Theme resolved against it.
     pub fn wallpaper_background(&self, palette: &crate::theme::Palette) -> egui::Color32 {
         self.wallpaper_color_for(palette.dark).color32(palette)
+    }
+
+    /// The palette known before any theme is read: the look's own, or the
+    /// cached copy of a custom or system theme.
+    pub(crate) fn look_palette(&self) -> Option<crate::theme::Palette> {
+        if self.skin.active() {
+            Some(self.skin.palette())
+        } else {
+            self.cached_palette()
+        }
     }
 
     pub(crate) fn cached_palette(&self) -> Option<crate::theme::Palette> {

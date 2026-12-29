@@ -1977,7 +1977,7 @@ impl App {
             .and_then(|account| account.settings.theme.as_ref())
             .is_some_and(|theme| settings.show_account_theme(theme));
         let palette = settings
-            .cached_palette()
+            .look_palette()
             .unwrap_or_else(|| match settings.theme {
                 ThemeChoice::Light => Palette::light(),
                 ThemeChoice::Messages => Palette::messages(),
@@ -2825,13 +2825,17 @@ impl App {
     /// wallpaper preview alike.
     pub fn wallpaper(&self) -> crate::wallpaper::Look {
         let mut color = self.settings.wallpaper_background(&self.palette);
-        if self.palette.vibrant() {
+        if self.palette.skin.active() {
+            // the card behind the conversation is already painted
+            color = egui::Color32::TRANSPARENT;
+        } else if self.palette.vibrant() {
             color = self.palette.vibrant_chat(color);
         }
         crate::wallpaper::Look {
             color,
             // Messages draws its conversations on a plain background.
             doodles: self.settings.show_wallpaper
+                && !self.palette.skin.active()
                 && self.palette.bubbles != crate::theme::BubbleStyle::Messages,
             image: self
                 .account()
@@ -9409,7 +9413,7 @@ impl App {
     }
 
     fn apply_theme(&mut self, ctx: &egui::Context) {
-        let preference = self.settings.cached_palette().map_or_else(
+        let preference = self.settings.look_palette().map_or_else(
             || match self.settings.theme {
                 ThemeChoice::Dark => egui::ThemePreference::Dark,
                 ThemeChoice::Light => egui::ThemePreference::Light,
@@ -9457,7 +9461,7 @@ impl App {
                     == egui::Theme::Dark
             }
         };
-        let palette = self.settings.cached_palette().unwrap_or_else(|| {
+        let palette = self.settings.look_palette().unwrap_or_else(|| {
             if self.settings.theme == ThemeChoice::Messages {
                 if dark {
                     Palette::messages()
@@ -12334,6 +12338,8 @@ impl App {
                 }
             }
             Action::SetTheme(choice) => {
+                // picking a theme goes back to the classic look
+                self.settings.skin.surface = crate::skin::Surface::Classic;
                 self.settings.theme = choice;
                 self.settings.custom_theme = None;
                 self.settings.custom_theme_cache = None;
@@ -12379,6 +12385,7 @@ impl App {
             }
             Action::SetCustomTheme(filename) => {
                 if let Some(theme) = self.custom_themes.find(&filename) {
+                    self.settings.skin.surface = crate::skin::Surface::Classic;
                     self.settings.custom_theme_cache = Some(theme.clone());
                     self.settings.custom_theme = Some(filename);
                     self.mark_settings_dirty();
@@ -14590,11 +14597,11 @@ impl App {
         self.toast_error(format!("Could not record: {error}"));
     }
 
-    /// Replace a macOS window when the selected theme needs a different surface.
-    #[cfg(target_os = "macos")]
+    /// Replace the window when the selected theme needs a different surface.
+    #[cfg(any(target_os = "macos", windows))]
     pub fn match_window_transparency(&mut self, ctx: &egui::Context, transparent: bool) {
         let wanted = crate::backdrop::transparent_window(
-            self.palette.vibrant(),
+            self.palette.see_desktop(),
             self.palette.window.a() < 255,
         );
         if wanted != transparent && !self.reopen && !self.window_hidden {

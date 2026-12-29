@@ -32,6 +32,7 @@ pub mod picker;
 pub mod polls;
 pub mod rail;
 pub mod settings;
+mod skins;
 pub mod update;
 pub mod updates;
 mod viewfinder;
@@ -54,6 +55,13 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
     // when it is on the left.
     fastframe_titlebar::set_mirrored(ctx, app.locale.rtl());
     track_keyboard_focus(ctx);
+    if app.palette.skin.active() {
+        app.palette.skin.paint_backdrop(
+            ui.painter(),
+            ctx.content_rect(),
+            crate::backdrop::active(),
+        );
+    }
     info::release_thumbnails(app, ctx);
     picker::release_gif_animations(app, ctx);
     // The message list sets it again when it is drawn with focus.
@@ -367,6 +375,9 @@ fn central_background(app: &App) -> egui::Color32 {
     let chats = app.page == Page::Chats;
     let conversation = app.current_chat().is_some()
         && matches!(app.page, Page::Chats | Page::Calls | Page::Communities);
+    if app.palette.skin.active() {
+        return app.palette.skin.card_fill(app.palette.chat);
+    }
     if (conversation || chats) && app.palette.vibrant() {
         // The conversation paints its own translucent background.
         egui::Color32::TRANSPARENT
@@ -403,13 +414,14 @@ fn central_frame(app: &App) -> Frame {
         && app.pending.is_empty()
         && !app.palette.vibrant()
         && background.a() == 255;
-    Frame::new()
+    let frame = Frame::new()
         .fill(if conversation_covers_panel {
             egui::Color32::TRANSPARENT
         } else {
             background
         })
-        .stroke(stroke)
+        .stroke(stroke);
+    app.palette.skin.card(&app.palette, frame)
 }
 
 /// Steps through the window's history with the mouse's side buttons, as a
