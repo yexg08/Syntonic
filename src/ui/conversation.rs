@@ -1583,17 +1583,33 @@ fn attachment_review(app: &mut App, ui: &mut egui::Ui, chat: &Chat) -> Option<bo
     reviewing_attachments(app, chat).then(|| super::attachment_preview::bar(app, ui))
 }
 
+/// The column of messages stops widening here, as far as the margins allow.
+const MESSAGE_COLUMN: f32 = 900.0;
+/// The most room left at each side, which a frame's margin can still hold.
+const MESSAGE_INSET: f32 = 112.0;
+
+/// How far a wide window pulls the messages and the composer in from each side.
+fn column_inset(palette: &Palette, width: f32) -> f32 {
+    if palette.skin.active() {
+        ((width - MESSAGE_COLUMN) / 2.0).clamp(0.0, MESSAGE_INSET).round()
+    } else {
+        0.0
+    }
+}
+
 /// Draws the composer and queues sends with the originating account and selected mentions.
 fn composer(app: &mut App, ui: &mut egui::Ui, chat: &Chat, review_send: Option<bool>) {
     let palette = app.palette;
+    // the composer lines up with the column of messages
+    let side = 8 + column_inset(&palette, ui.available_width()) as i8;
     let shown = egui::Panel::bottom("composer")
         .show_separator_line(false)
         .frame(
             Frame::new()
                 .fill(Color32::TRANSPARENT)
                 .inner_margin(Margin {
-                    left: 8,
-                    right: 8,
+                    left: side,
+                    right: side,
                     top: COMPOSER_TOP,
                     bottom: 8,
                 }),
@@ -3908,8 +3924,11 @@ fn messages(app: &mut App, ui: &mut egui::Ui, chat: &Chat, under: f32) {
                     // right edge, own messages and voice notes off screen
                     // (#1368). Both edges come from here, since a wide own
                     // row moves the left one out too.
-                    let row_width = ui.available_width();
-                    let row_left = ui.max_rect().left();
+                    let full_width = ui.available_width();
+                    // wide windows pull the conversation in from both sides
+                    let inset = column_inset(&palette, full_width);
+                    let row_width = full_width - 2.0 * inset;
+                    let row_left = ui.max_rect().left() + inset;
                     let view_rect = |ui: &egui::Ui| {
                         ui.available_rect_before_wrap()
                             .with_min_x(row_left)
@@ -4660,7 +4679,7 @@ fn messages(app: &mut App, ui: &mut egui::Ui, chat: &Chat, under: f32) {
                         let rect = view_rect(ui);
                         ui.scope_builder(egui::UiBuilder::new().max_rect(rect), |ui| {
                             // it fades in as it appears
-                            ui.multiply_opacity(super::send_motion::appear(ui.ctx(), &chat.id));
+                            ui.multiply_opacity(super::send_motion::appear(ui.ctx(), &chat.id, 0.3));
                             typing_bubble(ui, &view, &typing);
                         });
                     }
@@ -6467,7 +6486,14 @@ fn opens_with_box(message: &Message) -> bool {
 /// Room around a text bubble's words: Messages' insets in its style,
 /// WhatsApp's otherwise.
 fn text_margin(palette: &Palette) -> Margin {
-    if palette.bubbles == theme::BubbleStyle::Messages {
+    if palette.skin.active() {
+        Margin {
+            left: 12,
+            right: 12,
+            top: 7,
+            bottom: 7,
+        }
+    } else if palette.bubbles == theme::BubbleStyle::Messages {
         MESSAGES_BUBBLE_MARGIN
     } else {
         // As much room below the text as above it. WhatsApp's point more on

@@ -50,8 +50,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                 (gettext(locale, "Panels"), &mut skin.panel),
                 (gettext(locale, "Your bubbles"), &mut skin.bubble_out),
                 (gettext(locale, "Their bubbles"), &mut skin.bubble_in),
-                (gettext(locale, "First glow"), &mut skin.glow_a),
-                (gettext(locale, "Second glow"), &mut skin.glow_b),
+                (gettext(locale, "Glow color"), &mut skin.glow_a),
             ] {
                 ui.horizontal(|ui| {
                     let response = ui.color_edit_button_srgb(color);
@@ -68,12 +67,15 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
         ui.add_space(10.0);
         ui.checkbox(&mut skin.joined, gettext(locale, "Joined panels").as_ref());
         ui.checkbox(&mut skin.drawer, gettext(locale, "Hidden chat list").as_ref());
+        if skin.surface == Surface::Blur {
+            ui.checkbox(&mut skin.blur, gettext(locale, "Blur what is behind").as_ref());
+        }
         ui.add_space(10.0);
         slider(
             ui,
             &palette,
             &gettext(locale, "Panel opacity"),
-            egui::Slider::new(&mut skin.opacity, 0.35..=1.0),
+            egui::Slider::new(&mut skin.opacity, 0.1..=1.0),
         );
         slider(
             ui,

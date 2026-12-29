@@ -2410,6 +2410,12 @@ fn paint_row_head(
         widgets::row_highlight(ui, palette, rect, palette.surface_active);
     } else if head.hovered {
         widgets::row_highlight(ui, palette, rect, palette.surface_hover);
+    } else if palette.skin.active() && head.unread && !head.muted {
+        ui.painter().rect_filled(
+            widgets::row_card(rect),
+            egui::CornerRadius::same(palette.skin.radius.min(18)),
+            palette.accent.gamma_multiply(0.09),
+        );
     }
     let avatar_rect = row_avatar(rect);
     widgets::paint_avatar(ui, palette, avatar_rect, head.title, head.id, head.picture);

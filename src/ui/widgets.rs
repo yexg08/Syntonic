@@ -1288,6 +1288,19 @@ pub fn search_field(
         (false, false) => palette.surface,
     };
     ui.painter().rect_filled(rect, height / 2.0, fill);
+    if palette.skin.active() {
+        let edge = if has_focus {
+            palette.accent.gamma_multiply(0.7)
+        } else {
+            palette.text.gamma_multiply(0.1)
+        };
+        ui.painter().rect_stroke(
+            rect,
+            height / 2.0,
+            egui::Stroke::new(1.0, edge),
+            egui::StrokeKind::Inside,
+        );
+    }
     // Mirrored, the magnifier starts the field on the right and Clear ends it
     // on the left.
     let rtl = locale.rtl();
@@ -1891,7 +1904,8 @@ pub fn bubble_shape(
     screen: egui::Rangef,
 ) -> egui::Shape {
     if palette.skin.active() {
-        return palette.skin.bubble(palette, rect, fill);
+        let first = tail.map(|side| side == Side::Right);
+        return palette.skin.bubble(palette, rect, fill, first);
     }
     if palette.bubbles == theme::BubbleStyle::Messages {
         // Your own balloons run from the palette's colour at the top of the

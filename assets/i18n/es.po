@@ -7038,3 +7038,9 @@ msgstr "Paneles unidos"
 
 msgid "Hidden chat list"
 msgstr "Lista de chats escondida"
+
+msgid "Glow color"
+msgstr "Color de la luz"
+
+msgid "Blur what is behind"
+msgstr "Desenfocar lo de atrás"

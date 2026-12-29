@@ -25,21 +25,36 @@ struct Motion {
     distance: f32,
 }
 
-/// How far the typing bubble has faded in, from 0 to 1. It starts over after
-/// the bubble has been away.
-pub fn appear(ctx: &egui::Context, chat: &str) -> f32 {
-    let key = egui::Id::unique("typing-appear").with(chat);
+/// How far something that just came on screen has come in, from 0 to 1. It
+/// starts over once it has been away for a frame.
+pub fn appear(ctx: &egui::Context, what: &str, seconds: f64) -> f32 {
+    let key = egui::Id::unique("appear").with(what);
     let now = ctx.input(|input| input.time);
-    let (started, seen) = ctx
-        .data(|data| data.get_temp::<(f64, f64)>(key))
-        .unwrap_or((now, now));
-    let started = if now - seen > 0.6 { now } else { started };
-    ctx.data_mut(|data| data.insert_temp(key, (started, now)));
-    let t = (((now - started) / 0.3) as f32).clamp(0.0, 1.0);
+    let pass = ctx.cumulative_pass_nr();
+    let (started, last) = ctx
+        .data(|data| data.get_temp::<(f64, u64)>(key))
+        .unwrap_or((now, pass));
+    let started = if pass > last + 2 { now } else { started };
+    ctx.data_mut(|data| data.insert_temp(key, (started, pass)));
+    let t = (((now - started) / seconds) as f32).clamp(0.0, 1.0);
     if t < 1.0 {
         ctx.request_repaint();
     }
     t
+}
+
+/// Moves everything drawn from `start` on by `offset`, leaving what clips it
+/// where it was.
+pub fn shift(ui: &egui::Ui, start: ShapeIdx, offset: egui::Vec2) {
+    let shift = TSTransform::from_translation(offset);
+    let layer = ui.layer_id();
+    ui.ctx().graphics_mut(|graphics| {
+        let list = graphics.entry(layer);
+        let end = list.next_idx();
+        for index in start.0..end.0 {
+            list.mutate_shape(ShapeIdx(index), |clipped| clipped.shape.transform(shift));
+        }
+    });
 }
 
 /// Where the list's shapes begin, taken before it is drawn.

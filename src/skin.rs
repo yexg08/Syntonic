@@ -68,6 +68,8 @@ pub struct Skin {
     pub joined: bool,
     /// The chat list stays hidden until the pointer comes near.
     pub drawer: bool,
+    /// Whether the desktop seen through the window is blurred.
+    pub blur: bool,
 }
 
 impl Default for Skin {
@@ -80,7 +82,7 @@ impl Default for Skin {
 /// translated.
 pub const PRESETS: [(&str, Skin); 6] = [
     ("Aurora", Skin::AURORA),
-    ("Niebla", Skin::NIEBLA),
+    ("Cristal puro", Skin::NIEBLA),
     ("Grafito", Skin::GRAFITO),
     ("Papel", Skin::PAPEL),
     ("Neón", Skin::NEON),
@@ -108,6 +110,7 @@ impl Skin {
         glow: 0.5,
         joined: true,
         drawer: true,
+        blur: true,
     };
     /// The theme's own look: its colours are only the starting point for
     /// someone who picks another surface from here.
@@ -115,26 +118,28 @@ impl Skin {
         surface: Surface::Classic,
         ..Skin::AURORA
     };
+    /// Pure glass: hardly any colour of its own, the desktop behind it.
     pub const NIEBLA: Skin = Skin {
         surface: Surface::Blur,
-        back: [0x16, 0x1a, 0x22],
-        glow_a: [0x3e, 0x6b, 0x8a],
-        glow_b: [0x6b, 0x5a, 0x8e],
-        accent: [0x7c, 0xc4, 0xe8],
-        panel: [0x1c, 0x22, 0x2c],
-        bubble_out: [0x2c, 0x5b, 0x75],
-        bubble_in: [0x2a, 0x30, 0x3b],
-        opacity: 0.62,
+        back: [0x0c, 0x0e, 0x14],
+        glow_a: [0x3a, 0x46, 0x5c],
+        glow_b: [0x3a, 0x46, 0x5c],
+        accent: [0x8f, 0xc4, 0xff],
+        panel: [0x15, 0x19, 0x22],
+        bubble_out: [0x24, 0x4f, 0x80],
+        bubble_in: [0x2a, 0x2f, 0x3a],
+        opacity: 0.4,
         radius: 16,
         gap: 8,
-        glow: 0.2,
+        glow: 0.0,
         joined: true,
         drawer: true,
+        blur: true,
     };
     pub const GRAFITO: Skin = Skin {
         surface: Surface::Glass,
         back: [0x0c, 0x0d, 0x0f],
-        glow_a: [0xff, 0xb5, 0x47],
+        glow_a: [0x4a, 0x4e, 0x57],
         glow_b: [0x4a, 0x4e, 0x57],
         accent: [0xff, 0xb5, 0x47],
         panel: [0x1b, 0x1d, 0x21],
@@ -146,12 +151,13 @@ impl Skin {
         glow: 0.35,
         joined: true,
         drawer: true,
+        blur: true,
     };
     pub const PAPEL: Skin = Skin {
         surface: Surface::Glass,
         back: [0xe4, 0xde, 0xd2],
-        glow_a: [0x3b, 0x35, 0xe0],
-        glow_b: [0xff, 0x4f, 0x7b],
+        glow_a: [0xc9, 0xbd, 0xa6],
+        glow_b: [0xc9, 0xbd, 0xa6],
         accent: [0x3b, 0x35, 0xe0],
         panel: [0xfa, 0xf8, 0xf4],
         bubble_out: [0xda, 0xd7, 0xff],
@@ -162,6 +168,7 @@ impl Skin {
         glow: 0.3,
         joined: true,
         drawer: true,
+        blur: true,
     };
     pub const NEON: Skin = Skin {
         surface: Surface::Glass,
@@ -178,11 +185,12 @@ impl Skin {
         glow: 0.25,
         joined: true,
         drawer: true,
+        blur: true,
     };
     pub const ATARDECER: Skin = Skin {
         surface: Surface::Glass,
         back: [0x24, 0x10, 0x1a],
-        glow_a: [0xff, 0x7a, 0x45],
+        glow_a: [0xb8, 0x45, 0x5e],
         glow_b: [0xc9, 0x3b, 0x8c],
         accent: [0xff, 0x9d, 0x78],
         panel: [0x32, 0x1a, 0x26],
@@ -194,6 +202,7 @@ impl Skin {
         glow: 0.5,
         joined: true,
         drawer: true,
+        blur: true,
     };
 
     /// Whether this look replaces the theme's.
@@ -263,7 +272,7 @@ impl Skin {
 
     /// `color` as a card shows it, letting what is behind through.
     pub fn card_fill(&self, color: Color32) -> Color32 {
-        color.gamma_multiply(self.opacity.clamp(0.35, 1.0))
+        color.gamma_multiply(self.opacity.clamp(0.1, 1.0))
     }
 
     /// The corner radius of cards.
@@ -301,7 +310,9 @@ impl Skin {
     pub fn paint_backdrop(&self, painter: &egui::Painter, rect: Rect, desktop: bool) {
         let back = rgb(self.back);
         let base = if desktop {
-            back.gamma_multiply(self.opacity.clamp(0.35, 1.0) * 0.55)
+            // a sharp desktop needs a little more shade for text to read
+            let least = if self.blur { 0.05 } else { 0.3 };
+            back.gamma_multiply((self.opacity * 0.55).clamp(least, 1.0))
         } else {
             back
         };
@@ -311,12 +322,11 @@ impl Skin {
             return;
         }
         let reach = rect.width().max(rect.height());
+        // one hue only, stronger here and fainter there
         for (color, x, y, size) in [
-            (self.glow_a, 0.08, 0.04, 0.55),
-            (self.glow_b, 0.98, 0.94, 0.55),
-            (self.accent, 0.84, 0.0, 0.30),
-            (self.glow_a, 0.68, 0.64, 0.28),
-            (self.glow_b, 0.40, 0.22, 0.22),
+            (self.glow_a, 0.10, 0.02, 0.62),
+            (self.glow_a, 0.94, 0.96, 0.55),
+            (self.glow_a, 0.66, 0.40, 0.30),
         ] {
             let center = pos2(
                 rect.left() + rect.width() * x,
@@ -326,22 +336,38 @@ impl Skin {
         }
     }
 
-    /// A message bubble: rounded on every corner, without a tail.
-    pub fn bubble(&self, palette: &Palette, rect: Rect, fill: Color32) -> Shape {
+    /// A message bubble without a tail. The first of a run gets a tighter
+    /// corner on its sender's side (`first` is true for the right side).
+    pub fn bubble(
+        &self,
+        palette: &Palette,
+        rect: Rect,
+        fill: Color32,
+        first: Option<bool>,
+    ) -> Shape {
         if fill == Color32::TRANSPARENT {
             return Shape::Noop;
         }
-        let radius = CornerRadius::same(self.radius.clamp(4, 20));
+        let mut radius = CornerRadius::same(self.radius.clamp(4, 18));
+        match first {
+            Some(true) => radius.ne = radius.ne.min(5),
+            Some(false) => radius.nw = radius.nw.min(5),
+            None => {}
+        }
+        let own = fill == palette.bubble_out;
         let (fill, edge) = match self.surface {
+            Surface::Glass | Surface::Blur if own => (fill.gamma_multiply(0.94), Stroke::NONE),
             Surface::Glass | Surface::Blur => (
-                fill.gamma_multiply(0.7),
-                Stroke::new(1.0, palette.text.gamma_multiply(0.18)),
+                fill.gamma_multiply(0.8),
+                Stroke::new(1.0, palette.text.gamma_multiply(0.06)),
             ),
             Surface::Neon => (fill, Stroke::new(1.0, palette.accent.gamma_multiply(0.45))),
             Surface::Classic | Surface::Solid => (fill, Stroke::NONE),
         };
+        let mut shadow = palette.bubble_shadow();
+        shadow.color = shadow.color.gamma_multiply(0.5);
         Shape::Vec(vec![
-            Shape::Rect(palette.bubble_shadow().as_shape(rect, radius)),
+            Shape::Rect(shadow.as_shape(rect, radius)),
             Shape::Rect(RectShape::new(rect, radius, fill, edge, StrokeKind::Inside)),
         ])
     }

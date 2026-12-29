@@ -93,7 +93,7 @@ mod platform {
 
     /// The window last given a backdrop, whether it was dark, and whether
     /// Windows accepted it, so DWM is asked only when something changes.
-    static APPLIED: Mutex<Option<(isize, bool, bool, bool, bool)>> = Mutex::new(None);
+    static APPLIED: Mutex<Option<(isize, bool, bool, u8, bool)>> = Mutex::new(None);
 
     /// The title bar colour last given to a window.
     static CAPTION: Mutex<Option<(isize, u32)>> = Mutex::new(None);
@@ -102,7 +102,7 @@ mod platform {
     fn caption(hwnd: HWND, window: isize, palette: &crate::theme::Palette) {
         // the value DWM reads as "your own colour"
         const DEFAULT: u32 = 0xFFFF_FFFF;
-        let color = if palette.skin.active() {
+        let color = if palette.skin.active() && !palette.skin.sees_desktop() {
             let glow = egui::Color32::from_rgb(
                 palette.skin.glow_a[0],
                 palette.skin.glow_a[1],
@@ -141,11 +141,17 @@ mod platform {
         let hwnd = HWND(handle.hwnd.get() as *mut _);
         caption(hwnd, handle.hwnd.get(), palette);
         // acrylic blurs the desktop (the frosted look) while mica only tints it
-        let acrylic = palette.skin.sees_desktop();
-        let key = (handle.hwnd.get(), wanted, palette.dark, acrylic);
+        let kind: u8 = match (palette.skin.sees_desktop(), palette.skin.blur) {
+            (false, _) => 0,
+            (true, true) => 1,
+            (true, false) => 2,
+        };
+        // a sharp desktop needs no material from DWM, only the clear window
+        let clear = kind == 2;
+        let key = (handle.hwnd.get(), wanted, palette.dark, kind);
         let mut applied = APPLIED.lock().unwrap_or_else(|p| p.into_inner());
-        if let Some((window, was_wanted, dark, was_acrylic, accepted)) = *applied
-            && (window, was_wanted, dark, was_acrylic) == key
+        if let Some((window, was_wanted, dark, was_kind, accepted)) = *applied
+            && (window, was_wanted, dark, was_kind) == key
         {
             return accepted;
         }
@@ -159,9 +165,9 @@ mod platform {
                 (&raw const dark).cast(),
                 size_of::<BOOL>() as u32,
             );
-            let backdrop = if wanted && acrylic {
+            let backdrop = if wanted && kind == 1 {
                 DWMSBT_TRANSIENTWINDOW
-            } else if wanted {
+            } else if wanted && !clear {
                 DWMSBT_MAINWINDOW
             } else {
                 DWMSBT_NONE
@@ -179,7 +185,7 @@ mod platform {
             // leaves the frame alone: without decorations the window has no
             // caption for DWM to draw, and the buttons ZapFast draws sit in
             // the client area over the same Mica.
-            let inset = if wanted { -1 } else { 0 };
+            let inset = if wanted && !clear { -1 } else { 0 };
             let margins = MARGINS {
                 cxLeftWidth: inset,
                 cxRightWidth: inset,
@@ -187,7 +193,7 @@ mod platform {
                 cyBottomHeight: inset,
             };
             let extended = DwmExtendFrameIntoClientArea(hwnd, &margins);
-            wanted && set.is_ok() && extended.is_ok()
+            wanted && (clear || (set.is_ok() && extended.is_ok()))
         };
         if wanted && !accepted {
             log::info!("Mica is unavailable here; the Messages theme stays opaque");

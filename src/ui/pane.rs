@@ -113,6 +113,9 @@ pub(super) fn docked(
     // is the reader's, so it comes back when the window widens again.
     ui.ctx()
         .data_mut(|data| data.remove::<egui::PanelState>(id));
+    // the panel slides in from its edge when it opens
+    let drawn_from = super::send_motion::mark(ui);
+    let entered = super::send_motion::appear(ui.ctx(), &format!("{id:?}"), 0.28);
     let response = if app.locale.rtl() {
         egui::Panel::left(id)
     } else {
@@ -134,6 +137,11 @@ pub(super) fn docked(
     ))
     .show(ui, |ui| contents(app, ui));
     let rect = response.response.rect;
+    if palette.skin.active() && entered < 1.0 {
+        let away = rect.width() * (1.0 - entered).powi(3);
+        let away = if app.locale.rtl() { -away } else { away };
+        super::send_motion::shift(ui, drawn_from, egui::vec2(away, 0.0));
+    }
     ui.painter().vline(
         if app.locale.rtl() {
             rect.right()
