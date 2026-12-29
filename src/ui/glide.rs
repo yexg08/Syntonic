@@ -77,10 +77,12 @@ impl Glide {
         let dt = ctx.input(|input| input.stable_dt).min(0.05);
         let step = 1.0 - (-dt * PACE).exp();
         let radius = CornerRadius::same(palette.skin.radius.min(18));
+        let messages = palette.skin.surface == crate::skin::Surface::Messages;
+        let chosen = if messages { 0.42 } else { 0.26 };
         let mut shapes = Vec::new();
         for (name, target, fill) in [
             ("hovered", targets.hovered, palette.tint(0.09)),
-            ("selected", targets.selected, palette.accent.gamma_multiply(0.26)),
+            ("selected", targets.selected, palette.accent.gamma_multiply(chosen)),
         ] {
             let key = self.id.with(name);
             let strength = ctx.animate_bool_with_time(key.with("fade"), target.is_some(), 0.14);
@@ -111,7 +113,7 @@ impl Glide {
                 radius,
                 fill.gamma_multiply(strength),
             ));
-            if name == "selected" {
+            if name == "selected" && !messages {
                 let mark = Rect::from_center_size(
                     pos2(plate.left() + 2.0, plate.center().y),
                     Vec2::new(3.0, plate.height() * 0.45),

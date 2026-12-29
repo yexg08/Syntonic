@@ -229,6 +229,14 @@ impl Palette {
     /// Mac). [`Palette::bubble_out`] is the top, the lighter end, against
     /// which the text on the bubble is checked. `None` elsewhere.
     pub fn bubble_out_gradient(&self) -> Option<(Color32, Color32)> {
+        if self.skin.active() {
+            return (self.bubbles == BubbleStyle::Messages).then(|| {
+                (
+                    self.bubble_out,
+                    blend(self.bubble_out, Color32::BLACK, 0.18),
+                )
+            });
+        }
         (self.bubbles == BubbleStyle::Messages).then(|| {
             let [_, bottom] = if self.dark {
                 MESSAGES_BLUE_DARK
@@ -248,7 +256,11 @@ impl Palette {
 
     /// Whether the window should let the desktop show through.
     pub fn see_desktop(&self) -> bool {
-        self.bubbles == BubbleStyle::Messages || self.skin.sees_desktop()
+        if self.skin.active() {
+            self.skin.sees_desktop()
+        } else {
+            self.bubbles == BubbleStyle::Messages
+        }
     }
 
     /// The chat list's background. Over a window's material it only darkens
@@ -305,6 +317,9 @@ impl Palette {
     /// A glass pill under a vibrant header's name or buttons: much more of
     /// `color` than the veil, so text on it reads over any picture.
     pub fn vibrant_pill(&self, color: Color32) -> Color32 {
+        if self.skin.surface == crate::skin::Surface::Messages {
+            return self.surface.gamma_multiply(0.92);
+        }
         // White glass reads as an opaque box well before dark glass does.
         color.gamma_multiply(if self.dark {
             PILL_TINT

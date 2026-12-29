@@ -1590,7 +1590,8 @@ const MESSAGE_INSET: f32 = 112.0;
 
 /// How far a wide window pulls the messages and the composer in from each side.
 fn column_inset(palette: &Palette, width: f32) -> f32 {
-    if palette.skin.active() {
+    // Messages runs its balloons from edge to edge
+    if palette.skin.active() && palette.bubbles != theme::BubbleStyle::Messages {
         ((width - MESSAGE_COLUMN) / 2.0).clamp(0.0, MESSAGE_INSET).round()
     } else {
         0.0
@@ -6486,15 +6487,15 @@ fn opens_with_box(message: &Message) -> bool {
 /// Room around a text bubble's words: Messages' insets in its style,
 /// WhatsApp's otherwise.
 fn text_margin(palette: &Palette) -> Margin {
-    if palette.skin.active() {
+    if palette.bubbles == theme::BubbleStyle::Messages {
+        MESSAGES_BUBBLE_MARGIN
+    } else if palette.skin.active() {
         Margin {
             left: 12,
             right: 12,
             top: 7,
             bottom: 7,
         }
-    } else if palette.bubbles == theme::BubbleStyle::Messages {
-        MESSAGES_BUBBLE_MARGIN
     } else {
         // As much room below the text as above it. WhatsApp's point more on
         // top read as top-heavy: with equal room a capital sits in the middle

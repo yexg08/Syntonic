@@ -488,7 +488,9 @@ pub struct Settings {
     /// Download attachments when they enter view instead of on click.
     #[serde(alias = "auto_download_images")]
     pub auto_download: bool,
-    /// The look chosen in Settings > Appearance, for every account.
+    /// The look chosen in Settings > Appearance, for every account. Saved as
+    /// `look`, so installs that stored an earlier one start on the default.
+    #[serde(rename = "look")]
     pub skin: crate::skin::Skin,
     /// Show the default doodle wallpaper behind conversations.
     pub show_wallpaper: bool,
@@ -718,7 +720,7 @@ impl Default for Settings {
             custom_theme: None,
             custom_theme_cache: None,
             system_theme_cache: None,
-            skin: crate::skin::Skin::AURORA,
+            skin: crate::skin::Skin::MENSAJES,
             theme_written: Written::default(),
             zoom: 1.0,
             sidebar_width: 300.0,

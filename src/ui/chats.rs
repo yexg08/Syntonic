@@ -49,13 +49,6 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
     }
 }
 
-/// The chat list without a panel of its own, for the drawer.
-pub(super) fn contents(app: &mut App, ui: &mut egui::Ui) {
-    search_keyboard(app, ui);
-    header(app, ui);
-    body(app, ui);
-}
-
 /// The chat list across the whole window, when the window is too narrow to
 /// hold it beside a conversation. Opening a chat replaces it.
 pub fn full_show(app: &mut App, ui: &mut egui::Ui) {
@@ -2406,11 +2399,20 @@ fn paint_row_head(
     rect: Rect,
     head: &RowHead<'_>,
 ) -> RowLine {
+    let messages = palette.skin.surface == crate::skin::Surface::Messages;
+    if messages && !head.selected {
+        // the hairline Messages draws between conversations
+        ui.painter().hline(
+            egui::Rangef::new(rect.left() + row_layout::TEXT_LEFT, rect.right() - 10.0),
+            rect.bottom() - 0.5,
+            Stroke::new(1.0, palette.outline),
+        );
+    }
     if head.selected {
         widgets::row_highlight(ui, palette, rect, palette.surface_active);
     } else if head.hovered {
         widgets::row_highlight(ui, palette, rect, palette.surface_hover);
-    } else if palette.skin.active() && head.unread && !head.muted {
+    } else if palette.skin.active() && !messages && head.unread && !head.muted {
         ui.painter().rect_filled(
             widgets::row_card(rect),
             egui::CornerRadius::same(palette.skin.radius.min(18)),

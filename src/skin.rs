@@ -23,10 +23,13 @@ pub enum Surface {
     Blur,
     /// Dark cards with bright edges.
     Neon,
+    /// Apple's Messages on a true black screen.
+    Messages,
 }
 
 impl Surface {
-    pub const ALL: [Surface; 5] = [
+    pub const ALL: [Surface; 6] = [
+        Self::Messages,
         Self::Classic,
         Self::Solid,
         Self::Glass,
@@ -41,6 +44,7 @@ impl Surface {
             Self::Glass => "Glass",
             Self::Blur => "Frosted",
             Self::Neon => "Neon",
+            Self::Messages => "Messages",
         }
     }
 }
@@ -66,8 +70,6 @@ pub struct Skin {
     pub glow: f32,
     /// Panels touch each other instead of floating apart.
     pub joined: bool,
-    /// The chat list stays hidden until the pointer comes near.
-    pub drawer: bool,
     /// Whether the desktop seen through the window is blurred.
     pub blur: bool,
 }
@@ -80,7 +82,8 @@ impl Default for Skin {
 
 /// The looks that ship with the app. Their names are their own and are not
 /// translated.
-pub const PRESETS: [(&str, Skin); 6] = [
+pub const PRESETS: [(&str, Skin); 7] = [
+    ("Mensajes", Skin::MENSAJES),
     ("Aurora", Skin::AURORA),
     ("Cristal puro", Skin::NIEBLA),
     ("Grafito", Skin::GRAFITO),
@@ -94,7 +97,23 @@ fn rgb([r, g, b]: [u8; 3]) -> Color32 {
 }
 
 impl Skin {
-    /// The default look of a new install.
+    /// The default look: black, blue for your messages and grey for theirs.
+    pub const MENSAJES: Skin = Skin {
+        surface: Surface::Messages,
+        back: [0x00, 0x00, 0x00],
+        glow_a: [0x00, 0x00, 0x00],
+        glow_b: [0x00, 0x00, 0x00],
+        accent: [0x0a, 0x84, 0xff],
+        panel: [0x00, 0x00, 0x00],
+        bubble_out: [0x00, 0x6e, 0xdb],
+        bubble_in: [0x26, 0x26, 0x29],
+        opacity: 1.0,
+        radius: 16,
+        gap: 0,
+        glow: 0.0,
+        joined: true,
+        blur: false,
+    };
     pub const AURORA: Skin = Skin {
         surface: Surface::Glass,
         back: [0x0f, 0x0c, 0x24],
@@ -109,7 +128,6 @@ impl Skin {
         gap: 10,
         glow: 0.5,
         joined: true,
-        drawer: true,
         blur: true,
     };
     /// The theme's own look: its colours are only the starting point for
@@ -133,7 +151,6 @@ impl Skin {
         gap: 8,
         glow: 0.0,
         joined: true,
-        drawer: true,
         blur: true,
     };
     pub const GRAFITO: Skin = Skin {
@@ -150,7 +167,6 @@ impl Skin {
         gap: 8,
         glow: 0.35,
         joined: true,
-        drawer: true,
         blur: true,
     };
     pub const PAPEL: Skin = Skin {
@@ -167,7 +183,6 @@ impl Skin {
         gap: 12,
         glow: 0.3,
         joined: true,
-        drawer: true,
         blur: true,
     };
     pub const NEON: Skin = Skin {
@@ -184,7 +199,6 @@ impl Skin {
         gap: 10,
         glow: 0.25,
         joined: true,
-        drawer: true,
         blur: true,
     };
     pub const ATARDECER: Skin = Skin {
@@ -201,7 +215,6 @@ impl Skin {
         gap: 12,
         glow: 0.5,
         joined: true,
-        drawer: true,
         blur: true,
     };
 
@@ -218,6 +231,9 @@ impl Skin {
     /// The whole palette, worked out from the look's few colours. Text and
     /// bubbles are adjusted to stay readable whatever was picked.
     pub fn palette(&self) -> Palette {
+        if self.surface == Surface::Messages {
+            return self.messages_palette();
+        }
         let panel = rgb(self.panel);
         let dark = contrast(panel, Color32::WHITE) > contrast(panel, Color32::BLACK);
         let base = if dark {
@@ -270,6 +286,36 @@ impl Skin {
         }
     }
 
+    /// The Messages theme's own palette over this look's background, so its
+    /// balloons, tails and text colours all apply.
+    fn messages_palette(&self) -> Palette {
+        let back = rgb(self.back);
+        let dark = contrast(back, Color32::WHITE) > contrast(back, Color32::BLACK);
+        let base = if dark {
+            Palette::messages()
+        } else {
+            Palette::messages_light()
+        };
+        let mix = |t: f32| theme::blend(back, base.text, t);
+        let accent = rgb(self.accent);
+        Palette {
+            window: back,
+            panel: rgb(self.panel),
+            chat: back,
+            surface: mix(0.11),
+            surface_hover: mix(0.15),
+            surface_active: mix(0.19),
+            outline: mix(0.14),
+            overlay: mix(0.11),
+            accent,
+            accent_hover: theme::blend(accent, base.text, 0.2),
+            bubble_in: rgb(self.bubble_in),
+            bubble_out: rgb(self.bubble_out),
+            skin: *self,
+            ..base
+        }
+    }
+
     /// `color` as a card shows it, letting what is behind through.
     pub fn card_fill(&self, color: Color32) -> Color32 {
         color.gamma_multiply(self.opacity.clamp(0.1, 1.0))
@@ -282,7 +328,7 @@ impl Skin {
 
     fn edge(&self, palette: &Palette) -> Stroke {
         match self.surface {
-            Surface::Classic => Stroke::NONE,
+            Surface::Classic | Surface::Messages => Stroke::NONE,
             Surface::Solid => Stroke::new(1.0, palette.text.gamma_multiply(0.06)),
             Surface::Glass | Surface::Blur => Stroke::new(1.0, palette.text.gamma_multiply(0.14)),
             Surface::Neon => Stroke::new(1.5, palette.accent.gamma_multiply(0.7)),
@@ -362,7 +408,7 @@ impl Skin {
                 Stroke::new(1.0, palette.text.gamma_multiply(0.06)),
             ),
             Surface::Neon => (fill, Stroke::new(1.0, palette.accent.gamma_multiply(0.45))),
-            Surface::Classic | Surface::Solid => (fill, Stroke::NONE),
+            Surface::Classic | Surface::Solid | Surface::Messages => (fill, Stroke::NONE),
         };
         let mut shadow = palette.bubble_shadow();
         shadow.color = shadow.color.gamma_multiply(0.5);

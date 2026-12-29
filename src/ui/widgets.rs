@@ -1903,7 +1903,7 @@ pub fn bubble_shape(
     pixels_per_point: f32,
     screen: egui::Rangef,
 ) -> egui::Shape {
-    if palette.skin.active() {
+    if palette.skin.active() && palette.bubbles != theme::BubbleStyle::Messages {
         let first = tail.map(|side| side == Side::Right);
         return palette.skin.bubble(palette, rect, fill, first);
     }

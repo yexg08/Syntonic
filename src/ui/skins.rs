@@ -41,6 +41,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
     });
 
     if skin.active() {
+        let messages = skin.surface == Surface::Messages;
         ui.add_space(10.0);
         heading(ui, &palette, &gettext(locale, "Colors"));
         ui.horizontal_wrapped(|ui| {
@@ -52,6 +53,9 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                 (gettext(locale, "Their bubbles"), &mut skin.bubble_in),
                 (gettext(locale, "Glow color"), &mut skin.glow_a),
             ] {
+                if messages && label == gettext(locale, "Glow color") {
+                    continue;
+                }
                 ui.horizontal(|ui| {
                     let response = ui.color_edit_button_srgb(color);
                     let name = label.to_string();
@@ -64,9 +68,16 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
             }
         });
 
+        if messages {
+            ui.add_space(14.0);
+            if skin != app.settings.skin {
+                app.settings.skin = skin;
+                app.actions.push(Action::SettingsChanged);
+            }
+            return;
+        }
         ui.add_space(10.0);
         ui.checkbox(&mut skin.joined, gettext(locale, "Joined panels").as_ref());
-        ui.checkbox(&mut skin.drawer, gettext(locale, "Hidden chat list").as_ref());
         if skin.surface == Surface::Blur {
             ui.checkbox(&mut skin.blur, gettext(locale, "Blur what is behind").as_ref());
         }
