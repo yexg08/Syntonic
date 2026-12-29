@@ -412,8 +412,25 @@ impl Conversation {
     }
 
     fn sort(&mut self) {
-        self.messages
-            .sort_by_key(|message| (message.timestamp, message.history_order.unwrap_or(i64::MAX)));
+        self.messages.sort_by_key(Self::order_key);
+    }
+
+    fn order_key(message: &Message) -> (i64, i64) {
+        (message.timestamp, message.history_order.unwrap_or(i64::MAX))
+    }
+
+    // mueve un mensaje restampado detras de todos los de su mismo segundo
+    // (ordenar de nuevo dejaria el empate como estaba y podria invertir dos envios seguidos)
+    fn reposition(&mut self, id: &str) {
+        let Some(from) = self.messages.iter().position(|message| message.id == id) else {
+            return;
+        };
+        let message = self.messages.remove(from);
+        let key = Self::order_key(&message);
+        let to = self
+            .messages
+            .partition_point(|other| Self::order_key(other) <= key);
+        self.messages.insert(to, message);
     }
 
     pub fn message_mut(&mut self, id: &str) -> Option<&mut Message> {
@@ -5800,8 +5817,9 @@ impl App {
                     }
                     if moved {
                         // Our own message, restamped with the server's time.
+                        let id = existing.id.clone();
                         restamped = Some(existing.chat.clone());
-                        conversation.sort();
+                        conversation.reposition(&id);
                     }
                 }
                 // A hidden account's events never touch the window's selection.

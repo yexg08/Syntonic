@@ -3325,11 +3325,27 @@ impl Worker {
         let Some(at) = ack.timestamp.filter(|_| ack.error.is_none()) else {
             return;
         };
+        // lo que se envio despues y sigue sin ack baja junto con este
+        // (se consulta antes de cambiar su hora)
+        let later = self
+            .archive
+            .sent_after(&chat, &ack.id, at.as_secs())
+            .unwrap_or_default();
         match self.archive.restamp_sent(&chat, &ack.id, at.as_secs()) {
             Ok(changed) => {
                 self.awaiting_ack.remove(&ack.id);
                 if changed {
                     self.emit_message(&chat, &ack.id);
+                    for id in later {
+                        if self.awaiting_ack.contains_key(&id)
+                            && matches!(
+                                self.archive.restamp_sent(&chat, &id, at.as_secs()),
+                                Ok(true)
+                            )
+                        {
+                            self.emit_message(&chat, &id);
+                        }
+                    }
                     self.emit_chat(&chat);
                 }
             }
@@ -7435,6 +7451,16 @@ impl Worker {
         }
         let is_new = existing.is_none();
         let mut message = message;
+        // un envio nuevo nunca queda por encima de lo que ya esta en el chat
+        // (con el reloj del PC atrasado caeria antes de un mensaje con hora del servidor)
+        if is_new
+            && message.from_me
+            && message.status == Delivery::Pending
+            && let Ok(newest) = self.archive.messages(&chat, None, 1)
+            && let Some(newest) = newest.last()
+        {
+            message.timestamp = message.timestamp.max(newest.timestamp);
+        }
         // A duplicate delivery or a history replay reclassifies the same
         // message. Carry what the row already knew about its files over, or
         // the insert below replaces the content with a fresh classification

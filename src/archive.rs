@@ -3496,6 +3496,21 @@ impl Archive {
         Ok(true)
     }
 
+    // mensajes propios enviados despues de id que quedarian por encima si este pasa a la hora at
+    // (salen en orden de envio)
+    pub fn sent_after(&self, chat: &str, id: &str, at: i64) -> Result<Vec<String>> {
+        let mut statement = self.connection.prepare_cached(
+            "SELECT later.id FROM messages acked
+             JOIN messages later ON later.chat = acked.chat
+                 AND later.timestamp >= acked.timestamp AND later.timestamp < ?3
+             WHERE acked.chat = ?1 AND acked.id = ?2
+                 AND later.from_me = 1 AND later.rowid > acked.rowid
+             ORDER BY later.rowid",
+        )?;
+        let ids = statement.query_map(params![chat, id, at], |row| row.get::<_, String>(0))?;
+        ids.collect()
+    }
+
     /// Marks an incoming message as played and returns whether it was not yet.
     pub fn mark_played(&self, chat: &str, id: &str) -> Result<bool> {
         let changed = self.connection.execute(
