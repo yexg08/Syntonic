@@ -1,0 +1,36 @@
+name: Windows
+
+# compilacion para windows (el exe queda como artefacto para probarlo sin compilar en el PC)
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - docs/**
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    # la primera compilacion no tiene cache y puede pasar de una hora
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build
+        env:
+          RUSTFLAGS: -C target-feature=+crt-static
+        run: cargo build --locked --release
+      - uses: actions/upload-artifact@v7
+        with:
+          name: syntonic-windows
+          path: target/release/zapfast.exe
+          if-no-files-found: error
