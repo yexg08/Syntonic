@@ -1811,7 +1811,11 @@ fn section(
     theme::text(ui, title, theme::bold(18.0), palette.text);
     ui.add_space(8.0);
     Frame::new()
-        .fill(theme::blend(palette.panel, palette.surface, 0.5))
+        .fill(if palette.skin.active() {
+            palette.tint(0.05)
+        } else {
+            theme::blend(palette.panel, palette.surface, 0.5)
+        })
         .stroke(Stroke::new(1.0, palette.outline))
         .corner_radius(if palette.skin.active() {
             palette.skin.corner()

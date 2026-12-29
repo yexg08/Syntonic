@@ -311,7 +311,7 @@ impl Skin {
         let back = rgb(self.back);
         let base = if desktop {
             // a sharp desktop needs a little more shade for text to read
-            let least = if self.blur { 0.05 } else { 0.3 };
+            let least = if self.blur { 0.55 } else { 0.3 };
             back.gamma_multiply((self.opacity * 0.55).clamp(least, 1.0))
         } else {
             back

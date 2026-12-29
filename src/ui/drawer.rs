@@ -24,6 +24,10 @@ pub fn wanted(app: &App) -> bool {
 
 /// Draws the drawer over `area`, the window beside the rail.
 pub fn show(app: &mut App, ui: &mut egui::Ui, area: Rect) {
+    // settings has the whole window to itself
+    if app.page != Page::Chats {
+        return;
+    }
     let ctx = ui.ctx().clone();
     let id = egui::Id::unique("chat-drawer");
     let width = app.settings.sidebar_width.clamp(260.0, 520.0);
@@ -38,7 +42,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui, area: Rect) {
             .is_some_and(|pos| pos.x <= reach && area.y_range().contains(pos.y))
     });
     // the drawer also stays while someone is using it without the pointer
-    let held = (app.page == Page::Chats && app.current_chat().is_none())
+    let held = app.current_chat().is_none()
         || app.focus_search
         || !app.search.is_empty()
         || ctx.memory(|memory| memory.has_focus(egui::Id::unique("chat-search")))
@@ -84,13 +88,11 @@ pub fn show(app: &mut App, ui: &mut egui::Ui, area: Rect) {
         .show(&ctx, |ui| {
             // it slides out from under the rail and never covers it
             ui.set_clip_rect(visible);
-            // what lies beneath, frosted, under the tint of a panel
-            ui.painter().add(super::glass::shape(visible, 0.0));
-            ui.painter().rect_filled(
-                visible,
-                0.0,
-                palette.skin.card_fill(palette.panel).gamma_multiply(0.9),
-            );
+            // what lies beneath, frosted past reading, under a dense tint (the
+            // window may be see-through, so the sheet cannot be thin)
+            ui.painter().add(super::glass::deep(visible));
+            ui.painter()
+                .rect_filled(visible, 0.0, palette.panel.gamma_multiply(0.84));
             ui.scope_builder(
                 egui::UiBuilder::new()
                     .max_rect(rect)

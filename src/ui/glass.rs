@@ -26,12 +26,33 @@ const SATURATION: f32 = 1.3;
 /// A paint callback that frosts `rect`, the bottom `fade` points easing from
 /// blurred to sharp.
 pub fn shape(rect: egui::Rect, fade: f32) -> egui::Shape {
+    frosted(rect, fade, &GLASS, (DOWNSCALE, PASSES))
+}
+
+/// A much heavier frost, for a whole sheet laid over text: nothing under it
+/// stays legible.
+pub fn deep(rect: egui::Rect) -> egui::Shape {
+    frosted(rect, 0.0, &DEEP, (4, 5))
+}
+
+/// The objects one kind of frost keeps between frames.
+type Kept = Mutex<Option<(Arc<glow::Context>, Option<Glass>)>>;
+
+/// Its own targets, so the two sizes never reallocate each other's.
+static DEEP: Kept = Mutex::new(None);
+
+fn frosted(
+    rect: egui::Rect,
+    fade: f32,
+    kept: &'static Kept,
+    (downscale, passes): (i32, usize),
+) -> egui::Shape {
     egui::Shape::Callback(egui::PaintCallback {
         rect,
         callback: Arc::new(egui_glow::CallbackFn::new(move |info, painter| {
             let fade = (fade * info.pixels_per_point).round() as i32;
             let gl = painter.gl();
-            let mut glass = GLASS.lock().unwrap_or_else(|p| p.into_inner());
+            let mut glass = kept.lock().unwrap_or_else(|p| p.into_inner());
             // A window made anew has a new context; the old one took its
             // objects with it. A context that cannot frost is asked once.
             if is_stale(glass.as_ref().map(|(made_for, _)| made_for), gl) {
@@ -40,7 +61,7 @@ pub fn shape(rect: egui::Rect, fade: f32) -> egui::Shape {
             }
             if let Some((_, Some(glass))) = glass.as_mut() {
                 // SAFETY: as above.
-                unsafe { glass.frost(gl, &info, fade) };
+                unsafe { glass.frost(gl, &info, fade, downscale, passes) };
             }
         })),
     })
@@ -56,7 +77,7 @@ fn is_stale<T>(made_for: Option<&Arc<T>>, context: &Arc<T>) -> bool {
 
 /// The objects for the current context, kept with it, or nothing where it
 /// cannot run them.
-static GLASS: Mutex<Option<(Arc<glow::Context>, Option<Glass>)>> = Mutex::new(None);
+static GLASS: Kept = Mutex::new(None);
 
 /// One full-size and two small render targets, and the two programs.
 struct Glass {
@@ -139,7 +160,14 @@ impl Glass {
     }
 
     /// Blurs the region of the bound framebuffer under `info`'s rectangle.
-    unsafe fn frost(&mut self, gl: &glow::Context, info: &egui::PaintCallbackInfo, fade: i32) {
+    unsafe fn frost(
+        &mut self,
+        gl: &glow::Context,
+        info: &egui::PaintCallbackInfo,
+        fade: i32,
+        downscale: i32,
+        passes: usize,
+    ) {
         let region = info.viewport_in_pixels();
         let clip = info.clip_rect_in_pixels();
         let (x, y, w, h) = (
@@ -151,7 +179,7 @@ impl Glass {
         if w <= 0 || h <= 0 {
             return;
         }
-        let small = ((w / DOWNSCALE).max(1), (h / DOWNSCALE).max(1));
+        let small = ((w / downscale).max(1), (h / downscale).max(1));
         unsafe {
             let screen = gl.get_parameter_framebuffer(glow::DRAW_FRAMEBUFFER_BINDING);
             self.sharp.resize(gl, (w, h));
@@ -183,7 +211,7 @@ impl Glass {
             gl.uniform_1_i32(gl.get_uniform_location(self.blur, "u_texture").as_ref(), 0);
             let step = gl.get_uniform_location(self.blur, "u_step");
             gl.viewport(0, 0, small.0, small.1);
-            for _ in 0..PASSES {
+            for _ in 0..passes {
                 for (from, to, direction) in [(0, 1, (1.0, 0.0)), (1, 0, (0.0, 1.0))] {
                     gl.bind_framebuffer(glow::DRAW_FRAMEBUFFER, Some(self.small[to].framebuffer));
                     gl.bind_texture(glow::TEXTURE_2D, Some(self.small[from].texture));
