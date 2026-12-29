@@ -3800,6 +3800,7 @@ fn messages(app: &mut App, ui: &mut egui::Ui, chat: &Chat, under: f32) {
     } else {
         scroll
     };
+    let motion_start = super::send_motion::mark(ui);
     let output = scroll
         .id_salt(("messages", &chat.id))
         .auto_shrink([false, false])
@@ -4772,6 +4773,16 @@ fn messages(app: &mut App, ui: &mut egui::Ui, chat: &Chat, under: f32) {
                 ui.ctx().request_repaint();
             }
         });
+    // the offset this frame was painted with, as the list recorded it
+    let painted = ui
+        .ctx()
+        .data(|data| data.get_temp::<f32>(text_selection_id.with("painted-offset")))
+        .unwrap_or_default();
+    let newest = conversation
+        .messages
+        .last()
+        .map(|message| (message.id.as_str(), message.from_me, message.timestamp));
+    super::send_motion::finish(ui, motion_start, &chat.id, newest, painted);
     app.scroll_route
         .place(crate::app::ScrollPane::Messages, output.inner_rect);
     ui.ctx().data_mut(|data| match text_selection {

@@ -33,6 +33,7 @@ pub mod pane;
 pub mod picker;
 pub mod polls;
 pub mod rail;
+mod send_motion;
 pub mod settings;
 mod skins;
 pub mod update;
