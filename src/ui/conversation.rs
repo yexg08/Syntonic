@@ -3614,6 +3614,13 @@ fn messages(app: &mut App, ui: &mut egui::Ui, chat: &Chat, under: f32) {
         .ctx()
         .plugin_opt::<egui::text_selection::LabelSelectionState>()
         .is_some_and(|plugin| plugin.lock().has_selection());
+    // the highlight of a text selection fades in
+    let highlight = ui.ctx().animate_bool_with_time(
+        text_selection_id.with("fade"),
+        has_text_selection,
+        0.22,
+    );
+    ui.visuals_mut().selection.bg_fill = app.palette.accent.gamma_multiply(0.45 * highlight);
     let (pressed, extending, drag_frame, origin) = ui.input(|input| {
         (
             input.pointer.primary_pressed(),
@@ -4652,6 +4659,8 @@ fn messages(app: &mut App, ui: &mut egui::Ui, chat: &Chat, under: f32) {
                     if !typing.is_empty() {
                         let rect = view_rect(ui);
                         ui.scope_builder(egui::UiBuilder::new().max_rect(rect), |ui| {
+                            // it fades in as it appears
+                            ui.multiply_opacity(super::send_motion::appear(ui.ctx(), &chat.id));
                             typing_bubble(ui, &view, &typing);
                         });
                     }
@@ -4781,8 +4790,15 @@ fn messages(app: &mut App, ui: &mut egui::Ui, chat: &Chat, under: f32) {
     let newest = conversation
         .messages
         .last()
-        .map(|message| (message.id.as_str(), message.from_me, message.timestamp));
-    super::send_motion::finish(ui, motion_start, &chat.id, newest, painted);
+        .map(|message| (message.id.as_str(), message.timestamp));
+    super::send_motion::finish(
+        ui,
+        motion_start,
+        &chat.id,
+        newest,
+        !typing.is_empty(),
+        painted,
+    );
     app.scroll_route
         .place(crate::app::ScrollPane::Messages, output.inner_rect);
     ui.ctx().data_mut(|data| match text_selection {

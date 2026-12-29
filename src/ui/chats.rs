@@ -1434,6 +1434,14 @@ fn list(app: &mut App, ui: &mut egui::Ui) {
     } else {
         0.0
     };
+    let slides = super::reorder::update(
+        ui.ctx(),
+        list_id.with(app.account().id.to_string()),
+        order
+            .iter()
+            .map(|&index| egui::Id::unique(&app.chats[index].id))
+            .collect(),
+    );
     let output = scroll_area.show_rows(ui, row_height, total, |ui, range| {
         if carried != 0.0 {
             ui.scroll_with_delta_animation(
@@ -1449,9 +1457,11 @@ fn list(app: &mut App, ui: &mut egui::Ui) {
         for index in range {
             let chat = &app.chats[order[index]].clone();
             // Key by chat so an open menu survives list reordering.
+            let drawn_from = super::send_motion::mark(ui);
             let response = ui
                 .push_id(("chat", &chat.id), |ui| row(app, ui, chat))
                 .inner;
+            slides.shift(ui, egui::Id::unique(&chat.id), drawn_from, pitch);
             // Store the row rect for interaction tests.
             ui.ctx()
                 .data_mut(|data| data.insert_temp(chat_row_id(&chat.id), response.rect));
