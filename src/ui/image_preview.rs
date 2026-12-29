@@ -1299,7 +1299,7 @@ fn still(
                         ui,
                         crate::i18n::gettext(
                             app.locale,
-                            "This image could not be displayed in ZapFast.",
+                            "This image could not be displayed in Syntonic.",
                         ),
                     );
                     let open = crate::i18n::gettext(app.locale, "Open externally");

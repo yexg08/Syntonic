@@ -139,7 +139,7 @@ mod linux {
                     Self::PATH,
                     Some(Self::NAME),
                     "Inhibit",
-                    &("ZapFast", REASON),
+                    &("Syntonic", REASON),
                 )?
                 .body()
                 .deserialize()?;
@@ -190,7 +190,7 @@ mod linux {
                 "/org/freedesktop/login1",
                 Some("org.freedesktop.login1.Manager"),
                 "Inhibit",
-                &("idle", "ZapFast", REASON, "block"),
+                &("idle", "Syntonic", REASON, "block"),
             )?
             .body()
             .deserialize()

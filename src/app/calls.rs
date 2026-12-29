@@ -596,7 +596,7 @@ impl App {
             // Behind the app lock the desktop learns that a call came, and
             // nothing about who is calling.
             (
-                "ZapFast".to_owned(),
+                "Syntonic".to_owned(),
                 crate::i18n::gettext(self.locale, "Incoming call").into_owned(),
                 None,
             )
@@ -665,7 +665,7 @@ impl App {
         }
         let (title, body, picture) = if self.app_lock.is_locked() {
             (
-                "ZapFast".to_owned(),
+                "Syntonic".to_owned(),
                 crate::i18n::gettext(self.locale, "Incoming call").into_owned(),
                 None,
             )
@@ -709,7 +709,7 @@ impl App {
             crate::i18n::fill(
                 &crate::i18n::gettext(
                     self.locale,
-                    "{caller} is calling {group}. ZapFast can't join group calls yet: answer on your phone.",
+                    "{caller} is calling {group}. Syntonic can't join group calls yet: answer on your phone.",
                 ),
                 &[
                     ("caller", &caller),
@@ -720,7 +720,7 @@ impl App {
             // A call among several people with no group behind it.
             crate::i18n::gettext(
                 self.locale,
-                "{caller} is calling you and others. ZapFast can't join group calls yet: answer on your phone.",
+                "{caller} is calling you and others. Syntonic can't join group calls yet: answer on your phone.",
             )
             .replace("{caller}", &caller)
         }
@@ -1193,7 +1193,7 @@ mod tests {
             "nothing is declined: {sent:?}"
         );
         let said =
-            "Ada is calling Book club. ZapFast can't join group calls yet: answer on your phone.";
+            "Ada is calling Book club. Syntonic can't join group calls yet: answer on your phone.";
         assert_eq!(app.notifications.shown.len(), 1);
         assert_eq!(app.notifications.shown[0].title, "Book club");
         assert_eq!(app.notifications.shown[0].body, said);

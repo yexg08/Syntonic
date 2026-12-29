@@ -3,12 +3,12 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: ZapFast\n"
+"Project-Id-Version: Syntonic\n"
 "Report-Msgid-Bugs-To: https://github.com/crmne/zapfast/issues/new?"
 "template=translation.yml\n"
 "POT-Creation-Date: 2026-12-27 17:41+0100\n"
 "PO-Revision-Date: 2026-09-22 00:00-0300\n"
-"Last-Translator: ZapFast contributors\n"
+"Last-Translator: Syntonic contributors\n"
 "Language-Team: Indonesian\n"
 "Language: id\n"
 "MIME-Version: 1.0\n"
@@ -24,8 +24,8 @@ msgstr "semua"
 
 #: src/macos.rs:54
 #, fuzzy
-msgid "About ZapFast"
-msgstr "Perbarui ZapFast"
+msgid "About Syntonic"
+msgstr "Perbarui Syntonic"
 
 #: src/macos.rs:58
 #, fuzzy
@@ -34,13 +34,13 @@ msgstr "Pengaturan"
 
 #: src/macos.rs:64
 #, fuzzy
-msgid "Hide ZapFast"
-msgstr "Perbarui ZapFast"
+msgid "Hide Syntonic"
+msgstr "Perbarui Syntonic"
 
 #: src/macos.rs:70
 #, fuzzy
-msgid "Quit ZapFast"
-msgstr "Perbarui ZapFast"
+msgid "Quit Syntonic"
+msgstr "Perbarui Syntonic"
 
 #: src/macos.rs:74
 #, fuzzy
@@ -128,8 +128,8 @@ msgstr "Zoom"
 
 #: src/macos.rs:154
 #, fuzzy
-msgid "Show ZapFast"
-msgstr "Perbarui ZapFast"
+msgid "Show Syntonic"
+msgstr "Perbarui Syntonic"
 
 #: src/macos.rs:158
 msgid "Help"
@@ -142,8 +142,8 @@ msgstr "Pintasan keyboard"
 
 #: src/macos.rs:165
 #, fuzzy
-msgid "ZapFast Help"
-msgstr "ZapFast terkunci"
+msgid "Syntonic Help"
+msgstr "Syntonic terkunci"
 
 #: src/new_group.rs:191 src/ui/new_group.rs:347
 msgid "Enter a name for the group."
@@ -1154,8 +1154,8 @@ msgid "You left this channel"
 msgstr "Kamu meninggalkan saluran ini"
 
 #: src/ui/conversation.rs:1632
-msgid "Channels are read-only in ZapFast"
-msgstr "Saluran hanya-baca di ZapFast"
+msgid "Channels are read-only in Syntonic"
+msgstr "Saluran hanya-baca di Syntonic"
 
 #: src/ui/conversation.rs:1655
 msgid "You left this group"
@@ -1412,7 +1412,7 @@ msgstr "tidak terkirim"
 
 #: src/ui/conversation.rs:7875 src/ui/conversation.rs:8068
 msgid ""
-"This message could not be sent, and ZapFast will not retry it. Send it again "
+"This message could not be sent, and Syntonic will not retry it. Send it again "
 "yourself."
 msgstr ""
 
@@ -1902,18 +1902,18 @@ msgstr "Atur chat terkunci"
 #: src/ui/dialogs.rs:381
 msgid ""
 "Choose a local code to open the Locked tab. It is separate from your phone's "
-"code. This hides chats in ZapFast, it does not add another encryption layer."
+"code. This hides chats in Syntonic, it does not add another encryption layer."
 msgstr ""
 "Pilih kode lokal untuk membuka tab Terkunci. Kode ini terpisah dari kode "
-"ponsel Anda. Ini menyembunyikan chat di ZapFast, bukan menambahkan lapisan "
+"ponsel Anda. Ini menyembunyikan chat di Syntonic, bukan menambahkan lapisan "
 "enkripsi lain."
 
 #: src/ui/dialogs.rs:386
 msgid ""
-"Enter your local ZapFast code. Leaving the Locked tab or closing the window "
+"Enter your local Syntonic code. Leaving the Locked tab or closing the window "
 "locks it again."
 msgstr ""
-"Masukkan kode lokal ZapFast Anda. Meninggalkan tab Terkunci atau menutup "
+"Masukkan kode lokal Syntonic Anda. Meninggalkan tab Terkunci atau menutup "
 "jendela akan menguncinya kembali."
 
 #: src/ui/dialogs.rs:397
@@ -1953,12 +1953,12 @@ msgstr "Kunci chat ini?"
 msgid ""
 "This moves the chat to the Locked tab, hiding it from the normal chat list, "
 "search, unread badges, and notifications. The lock status also syncs to your "
-"phone. Open Locked with a separate local ZapFast code to read it."
+"phone. Open Locked with a separate local Syntonic code to read it."
 msgstr ""
 "Ini akan memindahkan chat ke tab Terkunci, menyembunyikannya dari daftar "
 "chat biasa, pencarian, lencana belum dibaca, dan notifikasi. Status "
 "penguncian juga disinkronkan ke ponsel Anda. Buka Terkunci dengan kode lokal "
-"ZapFast terpisah untuk membacanya."
+"Syntonic terpisah untuk membacanya."
 
 #: src/ui/dialogs.rs:517 src/ui/dialogs.rs:645 src/ui/new_group.rs:165
 msgid "Search contacts"
@@ -2183,15 +2183,15 @@ msgstr "Mulai dari awal?"
 
 #: src/ui/dialogs.rs:1856
 msgid ""
-"ZapFast keeps your unreadable archive as a separate file, creates a new one, "
+"Syntonic keeps your unreadable archive as a separate file, creates a new one, "
 "and asks you to link again. Linking again brings back recent history from "
-"your phone. Afterwards, remove the old ZapFast entry under Linked devices on "
+"your phone. Afterwards, remove the old Syntonic entry under Linked devices on "
 "your phone."
 msgstr ""
-"ZapFast menyimpan arsip Anda yang tidak terbaca sebagai file terpisah, "
+"Syntonic menyimpan arsip Anda yang tidak terbaca sebagai file terpisah, "
 "membuat arsip baru, dan meminta Anda menautkan lagi. Menautkan lagi akan "
 "mengembalikan riwayat terbaru dari telepon Anda. Setelah itu, hapus entri "
-"ZapFast lama di Perangkat tertaut pada telepon Anda."
+"Syntonic lama di Perangkat tertaut pada telepon Anda."
 
 #: src/ui/dialogs.rs:1860
 msgid ""
@@ -2632,9 +2632,9 @@ msgstr "Bilah judul khusus"
 
 #: src/ui/settings.rs:530
 msgid ""
-"Draw ZapFast's own title bar and window buttons instead of the desktop's."
+"Draw Syntonic's own title bar and window buttons instead of the desktop's."
 msgstr ""
-"Gambar bilah judul dan tombol jendela milik ZapFast sendiri, bukan milik "
+"Gambar bilah judul dan tombol jendela milik Syntonic sendiri, bukan milik "
 "desktop."
 
 #: src/ui/settings.rs:538
@@ -2802,9 +2802,9 @@ msgstr "Kelola"
 
 #: src/ui/settings.rs:754
 msgid ""
-"Could not load your account privacy. Trying again when ZapFast reconnects."
+"Could not load your account privacy. Trying again when Syntonic reconnects."
 msgstr ""
-"Tidak dapat memuat privasi akun Anda. Mencoba lagi saat ZapFast terhubung "
+"Tidak dapat memuat privasi akun Anda. Mencoba lagi saat Syntonic terhubung "
 "kembali."
 
 #: src/ui/settings.rs:759
@@ -2829,7 +2829,7 @@ msgid "Show in the menu bar"
 msgstr "Tampilkan di chat"
 
 #: src/ui/settings.rs:815
-msgid "Closing the window keeps ZapFast in the Dock. Quit with Ctrl+Q."
+msgid "Closing the window keeps Syntonic in the Dock. Quit with Ctrl+Q."
 msgstr ""
 
 #: src/ui/settings.rs:821
@@ -2861,8 +2861,8 @@ msgid "Check for updates"
 msgstr "Periksa pembaruan"
 
 #: src/ui/settings.rs:861
-msgid "Asks GitHub once a day, sending only the ZapFast version."
-msgstr "Memeriksa GitHub sekali sehari, hanya mengirimkan versi ZapFast."
+msgid "Asks GitHub once a day, sending only the Syntonic version."
+msgstr "Memeriksa GitHub sekali sehari, hanya mengirimkan versi Syntonic."
 
 #: src/ui/settings.rs:866
 msgid "Check for updates now"
@@ -2879,10 +2879,10 @@ msgstr "Unduh pembaruan secara otomatis"
 #: src/ui/settings.rs:885
 msgid ""
 "You still choose when to restart. Package managers and Flatpak update "
-"ZapFast themselves."
+"Syntonic themselves."
 msgstr ""
 "Anda tetap memilih kapan harus memulai ulang. Manajer paket dan Flatpak "
-"memperbarui ZapFast sendiri."
+"memperbarui Syntonic sendiri."
 
 #: src/ui/settings.rs:898
 msgid ""
@@ -3037,10 +3037,10 @@ msgstr "Kunci setelah"
 
 #: src/ui/settings.rs:1133
 msgid ""
-"Time without using ZapFast, also counted while it is in the tray. "
+"Time without using Syntonic, also counted while it is in the tray. "
 "Ctrl+Shift+L locks it at once."
 msgstr ""
-"Waktu tidak menggunakan ZapFast, juga dihitung saat berada di baki sistem. "
+"Waktu tidak menggunakan Syntonic, juga dihitung saat berada di baki sistem. "
 "Tekan Ctrl+Shift+L untuk mengunci seketika."
 
 #: src/ui/settings.rs:1176
@@ -3642,19 +3642,19 @@ msgstr "Panggilan masuk"
 #: src/app/calls.rs:712
 #, rust-format
 msgid ""
-"{caller} is calling {group}. ZapFast can't join group calls yet: answer on "
+"{caller} is calling {group}. Syntonic can't join group calls yet: answer on "
 "your phone."
 msgstr ""
-"{caller} sedang memanggil {group}. ZapFast belum bisa bergabung ke panggilan "
+"{caller} sedang memanggil {group}. Syntonic belum bisa bergabung ke panggilan "
 "grup: jawab di ponsel Anda."
 
 #: src/app/calls.rs:723
 #, rust-format
 msgid ""
-"{caller} is calling you and others. ZapFast can't join group calls yet: "
+"{caller} is calling you and others. Syntonic can't join group calls yet: "
 "answer on your phone."
 msgstr ""
-"{caller} sedang memanggil Anda dan orang lain. ZapFast belum bisa bergabung "
+"{caller} sedang memanggil Anda dan orang lain. Syntonic belum bisa bergabung "
 "ke panggilan grup: jawab di ponsel Anda."
 
 #. Translators: {name} is replaced by the author's name, shown as a link.
@@ -3758,12 +3758,12 @@ msgstr "Masukkan nomor telepon internasional yang valid"
 
 #: src/app.rs:1701 src/app.rs:3039 src/app.rs:25095
 #, fuzzy
-msgid "Show or hide ZapFast"
+msgid "Show or hide Syntonic"
 msgstr "Tampilkan di chat"
 
 #: src/app.rs:1702 src/app.rs:3041 src/app.rs:25099
 #, fuzzy
-msgid "Lock ZapFast"
+msgid "Lock Syntonic"
 msgstr "Kunci chat"
 
 #: src/app.rs:1704 src/app.rs:3042 src/app.rs:25105 src/ui/keys.rs:1580
@@ -3880,8 +3880,8 @@ msgstr "Gambar ini tidak dapat digunakan."
 
 #: src/app.rs:6554
 #, fuzzy, rust-format
-msgid "ZapFast {} is available"
-msgstr "ZapFast {version} tersedia"
+msgid "Syntonic {} is available"
+msgstr "Syntonic {version} tersedia"
 
 #: src/app.rs:6634 src/app.rs:13119 src/backend/worker.rs:9787
 msgid "This file is no longer on this computer. Download it again."
@@ -3900,9 +3900,9 @@ msgstr ""
 "Minta seseorang di grup untuk menelepon, lalu jawab di sini."
 
 #: src/app.rs:6648 src/app.rs:10473
-msgid "ZapFast can't join group calls yet: open the link on your phone."
+msgid "Syntonic can't join group calls yet: open the link on your phone."
 msgstr ""
-"ZapFast belum bisa bergabung ke panggilan grup: buka tautannya di ponsel "
+"Syntonic belum bisa bergabung ke panggilan grup: buka tautannya di ponsel "
 "Anda."
 
 #: src/app.rs:6654
@@ -3948,9 +3948,9 @@ msgid "Could not confirm unarchiving on WhatsApp. Try again"
 msgstr "Tidak dapat mengonfirmasi pembatalan arsip di WhatsApp. Coba lagi"
 
 #: src/app.rs:6730
-msgid "WhatsApp updated this chat, but ZapFast could not save the change"
+msgid "WhatsApp updated this chat, but Syntonic could not save the change"
 msgstr ""
-"WhatsApp memperbarui chat ini, tetapi ZapFast tidak dapat menyimpan "
+"WhatsApp memperbarui chat ini, tetapi Syntonic tidak dapat menyimpan "
 "perubahan tersebut"
 
 #: src/app.rs:6818
@@ -3971,8 +3971,8 @@ msgid "Unblock this contact to send messages."
 msgstr "Buka blokir kontak ini untuk mengirim pesan."
 
 #: src/app.rs:7757
-msgid "Not sent: ZapFast is not connected to WhatsApp."
-msgstr "Tidak terkirim: ZapFast tidak terhubung ke WhatsApp."
+msgid "Not sent: Syntonic is not connected to WhatsApp."
+msgstr "Tidak terkirim: Syntonic tidak terhubung ke WhatsApp."
 
 #: src/app.rs:7761
 msgid ""
@@ -4026,7 +4026,7 @@ msgstr ""
 
 #: src/app.rs:10216
 #, fuzzy
-msgid "ZapFast could not display this file"
+msgid "Syntonic could not display this file"
 msgstr "Tidak dapat menggunakan gambar ini"
 
 #: src/app.rs:10457
@@ -4036,8 +4036,8 @@ msgstr "Polling ini sudah tidak tersedia lagi."
 
 #: src/app.rs:10483
 #, fuzzy
-msgid "This link type cannot be opened from ZapFast"
-msgstr "Gambar ini tidak dapat ditampilkan di ZapFast."
+msgid "This link type cannot be opened from Syntonic"
+msgstr "Gambar ini tidak dapat ditampilkan di Syntonic."
 
 #: src/app.rs:10514 src/app.rs:15354
 #, fuzzy
@@ -4063,8 +4063,8 @@ msgstr "Mengirim…"
 
 #: src/app.rs:12018 src/ui/labels.rs:248
 #, rust-format
-msgid "You have {limit} labels, the most ZapFast keeps."
-msgstr "Anda memiliki {limit} label, batas maksimal yang disimpan ZapFast."
+msgid "You have {limit} labels, the most Syntonic keeps."
+msgstr "Anda memiliki {limit} label, batas maksimal yang disimpan Syntonic."
 
 #: src/app.rs:12211
 msgid "No chat open"
@@ -4114,7 +4114,7 @@ msgid "For safety, open this file yourself from its folder"
 msgstr ""
 
 #: src/app.rs:13554
-msgid "Allow ZapFast in System Settings, under Login Items."
+msgid "Allow Syntonic in System Settings, under Login Items."
 msgstr ""
 
 #: src/app.rs:13563
@@ -4640,11 +4640,11 @@ msgstr "Pintasan keyboard"
 
 #: src/ui/keys.rs:1575
 #, fuzzy
-msgid "Lock ZapFast (with an app lock password)"
+msgid "Lock Syntonic (with an app lock password)"
 msgstr "Atur kata sandi kunci aplikasi"
 
 #: src/ui/keys.rs:1578
-msgid "Close the window (ZapFast remains in the tray)"
+msgid "Close the window (Syntonic remains in the tray)"
 msgstr ""
 
 #: src/privacy.rs:42
@@ -4832,16 +4832,16 @@ msgid "Play motion photo"
 msgstr "Putar foto bergerak"
 
 #: src/ui/image_preview.rs:1302
-msgid "This image could not be displayed in ZapFast."
-msgstr "Gambar ini tidak dapat ditampilkan di ZapFast."
+msgid "This image could not be displayed in Syntonic."
+msgstr "Gambar ini tidak dapat ditampilkan di Syntonic."
 
 #: src/ui/image_preview.rs:1305
 msgid "Open externally"
 msgstr "Buka di aplikasi lain"
 
 #: src/ui/lock.rs:18
-msgid "ZapFast is locked"
-msgstr "ZapFast terkunci"
+msgid "Syntonic is locked"
+msgstr "Syntonic terkunci"
 
 #: src/ui/lock.rs:24
 msgid "Unlinking this computer…"
@@ -4849,28 +4849,28 @@ msgstr "Memutuskan tautan komputer ini…"
 
 #: src/ui/lock.rs:36
 msgid ""
-"ZapFast could not delete the chats stored here, so the app lock stays on. "
-"Quit ZapFast, start it again, and unlink then"
+"Syntonic could not delete the chats stored here, so the app lock stays on. "
+"Quit Syntonic, start it again, and unlink then"
 msgstr ""
-"ZapFast tidak dapat menghapus chat yang tersimpan di sini, jadi kunci "
-"aplikasi tetap aktif. Keluar dari ZapFast, jalankan lagi, lalu putuskan "
+"Syntonic tidak dapat menghapus chat yang tersimpan di sini, jadi kunci "
+"aplikasi tetap aktif. Keluar dari Syntonic, jalankan lagi, lalu putuskan "
 "tautan"
 
 #: src/ui/lock.rs:46
 msgid ""
-"The key to ZapFast's message archive is missing, so it cannot be cleared. "
-"Restore the original keyring, start ZapFast again, and unlink then"
+"The key to Syntonic's message archive is missing, so it cannot be cleared. "
+"Restore the original keyring, start Syntonic again, and unlink then"
 msgstr ""
-"Kunci arsip pesan ZapFast tidak ada, jadi arsip tidak dapat dikosongkan. "
-"Pulihkan ring kunci asli, jalankan ZapFast lagi, lalu putuskan tautan"
+"Kunci arsip pesan Syntonic tidak ada, jadi arsip tidak dapat dikosongkan. "
+"Pulihkan ring kunci asli, jalankan Syntonic lagi, lalu putuskan tautan"
 
 #: src/ui/lock.rs:51
 msgid ""
-"ZapFast cannot read its message archive, so it cannot clear it. Unlock your "
-"keyring if it is locked, quit ZapFast, start it again, and unlink then"
+"Syntonic cannot read its message archive, so it cannot clear it. Unlock your "
+"keyring if it is locked, quit Syntonic, start it again, and unlink then"
 msgstr ""
-"ZapFast tidak dapat membaca arsip pesannya, jadi tidak dapat "
-"mengosongkannya. Buka kunci ring kunci jika terkunci, keluar dari ZapFast, "
+"Syntonic tidak dapat membaca arsip pesannya, jadi tidak dapat "
+"mengosongkannya. Buka kunci ring kunci jika terkunci, keluar dari Syntonic, "
 "jalankan lagi, lalu putuskan tautan"
 
 #: src/ui/lock.rs:77
@@ -4956,8 +4956,8 @@ msgstr "Chat pribadi dan grup"
 
 #: src/main.rs:588
 msgid ""
-"ZapFast could not start because the graphics driver does not offer OpenGL "
-"2.1 or newer, which ZapFast needs to draw its window.\n"
+"Syntonic could not start because the graphics driver does not offer OpenGL "
+"2.1 or newer, which Syntonic needs to draw its window.\n"
 "\n"
 "Install the current driver from the maker of the graphics chip (Intel, AMD "
 "or NVIDIA). The Microsoft Basic Display Adapter, some virtual machines and "
@@ -4965,7 +4965,7 @@ msgid ""
 msgstr ""
 
 #: src/main.rs:592
-msgid "ZapFast could not start."
+msgid "Syntonic could not start."
 msgstr ""
 
 #: src/main.rs:599
@@ -4991,7 +4991,7 @@ msgstr "Tidak dapat mengambil tautan undangan."
 #: src/backend/worker.rs:153
 #, fuzzy
 msgid "This picture could not be read"
-msgstr "Gambar ini tidak dapat ditampilkan di ZapFast."
+msgstr "Gambar ini tidak dapat ditampilkan di Syntonic."
 
 #: src/backend/worker.rs:156
 msgid "This picture is too large to draw on"
@@ -5106,11 +5106,11 @@ msgid "Archive has no parent directory"
 msgstr ""
 
 #: src/backend/worker.rs:284 src/backend/worker.rs:22376
-msgid "The OS keyring could not open ZapFast's archive key"
+msgid "The OS keyring could not open Syntonic's archive key"
 msgstr ""
 
 #: src/backend/worker.rs:288 src/backend/worker.rs:22379
-msgid "Unlock your OS keyring and restart ZapFast"
+msgid "Unlock your OS keyring and restart Syntonic"
 msgstr ""
 
 #: src/backend/worker.rs:292
@@ -5314,9 +5314,9 @@ msgstr ""
 
 #: src/backend/worker.rs:5375
 #, fuzzy
-msgid "WhatsApp rejected this version of ZapFast. Update the app"
+msgid "WhatsApp rejected this version of Syntonic. Update the app"
 msgstr ""
-"WhatsApp memperbarui chat ini, tetapi ZapFast tidak dapat menyimpan "
+"WhatsApp memperbarui chat ini, tetapi Syntonic tidak dapat menyimpan "
 "perubahan tersebut"
 
 #: src/backend/worker.rs:5774
@@ -5360,7 +5360,7 @@ msgstr ""
 
 #: src/backend/worker.rs:8790 src/backend/worker.rs:12146
 #, fuzzy
-msgid "This conversation is read-only in ZapFast"
+msgid "This conversation is read-only in Syntonic"
 msgstr "Percakapan ini hanya-baca"
 
 #: src/backend/worker.rs:9229
@@ -5488,8 +5488,8 @@ msgstr ""
 #: src/backend/worker/calls.rs:267 src/backend/worker/calls.rs:342
 #: src/backend/worker/calls.rs:425
 #, fuzzy
-msgid "ZapFast is not connected to WhatsApp"
-msgstr "Tidak terkirim: ZapFast tidak terhubung ke WhatsApp."
+msgid "Syntonic is not connected to WhatsApp"
+msgstr "Tidak terkirim: Syntonic tidak terhubung ke WhatsApp."
 
 #: src/backend/worker.rs:10498
 #, fuzzy, rust-format
@@ -5518,9 +5518,9 @@ msgstr "Tidak dapat membaca chat ini. Coba lagi"
 
 #: src/backend/worker.rs:10688
 #, fuzzy
-msgid "The phone cleared this chat, but ZapFast could not clear it here"
+msgid "The phone cleared this chat, but Syntonic could not clear it here"
 msgstr ""
-"WhatsApp memperbarui chat ini, tetapi ZapFast tidak dapat menyimpan "
+"WhatsApp memperbarui chat ini, tetapi Syntonic tidak dapat menyimpan "
 "perubahan tersebut"
 
 #: src/backend/worker.rs:10698
@@ -5726,7 +5726,7 @@ msgstr ""
 
 #: src/backend/worker.rs:14135
 msgid ""
-"WhatsApp accepted the deletion, but ZapFast could not remove its copy. Local "
+"WhatsApp accepted the deletion, but Syntonic could not remove its copy. Local "
 "cleanup is saved for restart or reconnect"
 msgstr ""
 
@@ -5898,7 +5898,7 @@ msgid "Text file"
 msgstr "Buka file"
 
 #: src/backend/worker/chat_export.rs:233
-msgid "Choose a folder outside ZapFast's application data"
+msgid "Choose a folder outside Syntonic's application data"
 msgstr ""
 
 #: src/backend/worker/device_store.rs:21
@@ -5922,7 +5922,7 @@ msgstr ""
 #: src/backend/worker/interactive/replies.rs:254
 #, fuzzy
 msgid ""
-"This option is unavailable in ZapFast. Open the message in WhatsApp Web or "
+"This option is unavailable in Syntonic. Open the message in WhatsApp Web or "
 "on your phone."
 msgstr "Buka opsi ini di WhatsApp Web atau di ponsel Anda"
 
@@ -6417,8 +6417,8 @@ msgstr "Memuat riwayat chat…"
 
 #: src/ui/mod.rs:633
 #, rust-format
-msgid "ZapFast {version} is available"
-msgstr "ZapFast {version} tersedia"
+msgid "Syntonic {version} is available"
+msgstr "Syntonic {version} tersedia"
 
 #: src/ui/mod.rs:650
 #, rust-format
@@ -6697,8 +6697,8 @@ msgid "Participant details are not available yet"
 msgstr "Detail peserta belum tersedia"
 
 #: src/ui/update.rs:25 src/ui/update.rs:38
-msgid "Update ZapFast"
-msgstr "Perbarui ZapFast"
+msgid "Update Syntonic"
+msgstr "Perbarui Syntonic"
 
 #: src/ui/update.rs:49
 msgid "Close update"
@@ -6727,11 +6727,11 @@ msgstr "Siap dipasang"
 
 #: src/ui/update.rs:112
 msgid ""
-"Finish any unsent messages or recordings before restarting. ZapFast will "
+"Finish any unsent messages or recordings before restarting. Syntonic will "
 "briefly disconnect, then reconnect automatically."
 msgstr ""
 "Selesaikan pesan atau rekaman yang belum terkirim sebelum memulai ulang. "
-"ZapFast akan terputus sebentar, lalu terhubung kembali secara otomatis."
+"Syntonic akan terputus sebentar, lalu terhubung kembali secara otomatis."
 
 #: src/ui/update.rs:118
 msgid "Restart to update"

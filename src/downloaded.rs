@@ -44,7 +44,7 @@ pub fn take_marked() -> Vec<std::path::PathBuf> {
 /// of downloads.
 #[cfg(any(target_os = "macos", test))]
 fn quarantine(unix_seconds: u64) -> String {
-    format!("0081;{unix_seconds:08x};ZapFast;")
+    format!("0081;{unix_seconds:08x};Syntonic;")
 }
 
 #[cfg(target_os = "macos")]
@@ -111,7 +111,7 @@ mod tests {
 
     #[test]
     fn the_quarantine_names_only_the_app_and_the_time() {
-        assert_eq!(quarantine(0x6500_0000), "0081;65000000;ZapFast;");
+        assert_eq!(quarantine(0x6500_0000), "0081;65000000;Syntonic;");
     }
 
     /// The system's own mark is on the file, and its contents are untouched.
@@ -138,7 +138,7 @@ mod tests {
                 .unwrap();
             let shown = String::from_utf8(shown.stdout).unwrap();
             assert!(shown.starts_with("0081;"), "{shown}");
-            assert!(shown.trim_end().ends_with(";ZapFast;"), "{shown}");
+            assert!(shown.trim_end().ends_with(";Syntonic;"), "{shown}");
         }
     }
 }

@@ -1690,16 +1690,16 @@ fn tray_config(lockable: bool, locale: crate::i18n::Locale) -> fastframe_tray::C
     use crate::i18n::gettext;
     use fastframe_tray::MenuItem;
     fastframe_tray::Config {
-        id: "zapfast",
-        title: "ZapFast".into(),
+        id: "syntonic",
+        title: "Syntonic".into(),
         icon: crate::util::app_icon_rgba,
         template_icon: Some(crate::util::tray_template_rgba),
         // The icon changes with the unread count, which a host that has the
         // installed icon's name would draw instead.
         themed_icon: false,
         menu: vec![
-            MenuItem::action(TRAY_SHOW, gettext(locale, "Show or hide ZapFast")),
-            MenuItem::action(TRAY_LOCK, gettext(locale, "Lock ZapFast")).visible(lockable),
+            MenuItem::action(TRAY_SHOW, gettext(locale, "Show or hide Syntonic")),
+            MenuItem::action(TRAY_LOCK, gettext(locale, "Lock Syntonic")).visible(lockable),
             MenuItem::Separator,
             MenuItem::action(TRAY_QUIT, gettext(locale, "Quit")),
         ],
@@ -3036,9 +3036,9 @@ impl App {
         {
             tray.set_label(
                 TRAY_SHOW,
-                crate::i18n::gettext(locale, "Show or hide ZapFast"),
+                crate::i18n::gettext(locale, "Show or hide Syntonic"),
             );
-            tray.set_label(TRAY_LOCK, crate::i18n::gettext(locale, "Lock ZapFast"));
+            tray.set_label(TRAY_LOCK, crate::i18n::gettext(locale, "Lock Syntonic"));
             tray.set_label(TRAY_QUIT, crate::i18n::gettext(locale, "Quit"));
         }
         self.tray_locale = locale;
@@ -6551,7 +6551,7 @@ impl App {
                 if let Some(release) = found {
                     if self.update.as_ref() != Some(&release) {
                         self.toast(
-                            crate::i18n::gettext(self.locale, "ZapFast {} is available")
+                            crate::i18n::gettext(self.locale, "Syntonic {} is available")
                                 .replace("{}", &release.version),
                         );
                     }
@@ -6645,7 +6645,7 @@ impl App {
                     .into_owned(),
                     crate::calls::CALL_LINKS_OFF => crate::i18n::gettext(
                         self.locale,
-                        "ZapFast can't join group calls yet: open the link on your phone.",
+                        "Syntonic can't join group calls yet: open the link on your phone.",
                     )
                     .into_owned(),
                     "Connect to WhatsApp to change disappearing messages." => {
@@ -6727,7 +6727,7 @@ impl App {
                     ),
                     ArchiveFailure::Write => crate::i18n::gettext(
                         self.locale,
-                        "WhatsApp updated this chat, but ZapFast could not save the change",
+                        "WhatsApp updated this chat, but Syntonic could not save the change",
                     ),
                 };
                 self.toast_error(message);
@@ -7754,7 +7754,7 @@ impl App {
             }
             Refusal::Offline => crate::i18n::gettext(
                 self.locale,
-                "Not sent: ZapFast is not connected to WhatsApp.",
+                "Not sent: Syntonic is not connected to WhatsApp.",
             ),
             Refusal::QuoteUnavailable => crate::i18n::gettext(
                 self.locale,
@@ -10213,7 +10213,7 @@ impl App {
                     // the bubble offers the retry, as a failed download does.
                     log::warn!("a downloaded attachment could not be displayed");
                     media.state = MediaState::Failed(
-                        crate::i18n::gettext(locale, "ZapFast could not display this file")
+                        crate::i18n::gettext(locale, "Syntonic could not display this file")
                             .into_owned(),
                     );
                 } else if !matches!(media.state, MediaState::Downloading) {
@@ -10470,7 +10470,7 @@ impl App {
                     } else {
                         self.toast(crate::i18n::gettext(
                             self.locale,
-                            "ZapFast can't join group calls yet: open the link on your phone.",
+                            "Syntonic can't join group calls yet: open the link on your phone.",
                         ));
                     }
                 } else if let Some(code) = crate::safety::group_invite_code(&url) {
@@ -10480,7 +10480,7 @@ impl App {
                 } else {
                     self.toast_error(crate::i18n::gettext(
                         self.locale,
-                        "This link type cannot be opened from ZapFast",
+                        "This link type cannot be opened from Syntonic",
                     ));
                 }
             }
@@ -12012,7 +12012,7 @@ impl App {
                     self.toast_error(
                         crate::i18n::gettext(
                             self.locale,
-                            "You have {limit} labels, the most ZapFast keeps.",
+                            "You have {limit} labels, the most Syntonic keeps.",
                         )
                         .replace("{limit}", &crate::archive::LABEL_LIMIT.to_string()),
                     );
@@ -13548,7 +13548,7 @@ impl App {
                 {
                     self.toast(crate::i18n::gettext(
                         self.locale,
-                        "Allow ZapFast in System Settings, under Login Items.",
+                        "Allow Syntonic in System Settings, under Login Items.",
                     ));
                 }
             }
@@ -25068,8 +25068,8 @@ mod tests {
             assert_eq!(
                 super::tray_config(lockable, crate::i18n::Locale::default()).menu,
                 [
-                    fastframe_tray::MenuItem::action(super::TRAY_SHOW, "Show or hide ZapFast"),
-                    fastframe_tray::MenuItem::action(super::TRAY_LOCK, "Lock ZapFast")
+                    fastframe_tray::MenuItem::action(super::TRAY_SHOW, "Show or hide Syntonic"),
+                    fastframe_tray::MenuItem::action(super::TRAY_LOCK, "Lock Syntonic")
                         .visible(lockable),
                     fastframe_tray::MenuItem::Separator,
                     fastframe_tray::MenuItem::action(super::TRAY_QUIT, "Quit"),
@@ -25089,11 +25089,11 @@ mod tests {
             [
                 fastframe_tray::MenuItem::action(
                     super::TRAY_SHOW,
-                    crate::i18n::gettext(Locale::Dutch, "Show or hide ZapFast")
+                    crate::i18n::gettext(Locale::Dutch, "Show or hide Syntonic")
                 ),
                 fastframe_tray::MenuItem::action(
                     super::TRAY_LOCK,
-                    crate::i18n::gettext(Locale::Dutch, "Lock ZapFast")
+                    crate::i18n::gettext(Locale::Dutch, "Lock Syntonic")
                 )
                 .visible(false),
                 fastframe_tray::MenuItem::Separator,
@@ -36015,7 +36015,7 @@ mod app_lock_tests {
         app.recording = Some(Recorder::rehearsal());
         advance(&now, Duration::from_secs(61));
         app.background_frame(&ctx);
-        assert!(!app.app_lock.is_locked(), "recording is using ZapFast");
+        assert!(!app.app_lock.is_locked(), "recording is using Syntonic");
         app.recording = Some(Recorder::paused_rehearsal());
         advance(&now, Duration::from_secs(61));
         app.background_frame(&ctx);
@@ -36345,7 +36345,7 @@ mod app_lock_tests {
         app.lock_app();
         app.maybe_notify(CHAT, &message);
         let shown = app.notifications.shown.last().unwrap();
-        assert_eq!(shown.title, "ZapFast");
+        assert_eq!(shown.title, "Syntonic");
         assert_eq!(shown.body, "New message");
         assert_eq!(shown.picture, None);
         assert_eq!(
@@ -36401,7 +36401,7 @@ mod app_lock_tests {
         app.settings.notification_content = false;
         app.maybe_notify(CHAT, &message);
         let shown = app.notifications.shown.last().unwrap().clone();
-        assert_eq!(shown.title, "ZapFast");
+        assert_eq!(shown.title, "Syntonic");
         assert_eq!(shown.body, "New message");
         assert_eq!(shown.picture, None);
         assert_eq!(
@@ -37040,7 +37040,7 @@ mod app_lock_tests {
         let after = Instant::now();
         app.flush_pending_notifications(after + READ_SYNC_GRACE + Duration::from_millis(10));
         assert_eq!(app.notifications.shown.len(), 1);
-        assert_eq!(app.notifications.shown[0].title, "ZapFast");
+        assert_eq!(app.notifications.shown[0].title, "Syntonic");
         assert_eq!(app.notifications.shown[0].body, "New message");
     }
 

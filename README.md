@@ -1,3 +1,19 @@
+# Syntonic
+
+Syntonic es un fork de [ZapFast](https://github.com/crmne/zapfast), de Carmine Paolino, con licencia MIT.
+Es un cliente no oficial, sin relación con WhatsApp ni Meta, y usarlo podría llevar a la suspensión de la cuenta.
+
+Para aplicar el nombre y los iconos después de traer cambios del original:
+
+```
+python scripts/rebrand.py
+python scripts/make_icons.py
+```
+
+Lo que sigue es el README del proyecto original.
+
+---
+
 <p align="center">
   <img src="docs/assets/images/logo.svg" alt="ZapFast logo" width="88" height="88">
 </p>

@@ -1465,8 +1465,8 @@ pub const SHORTCUTS: &[(&str, &str)] = &[
     ("Ctrl+0", "Reset zoom"),
     ("← / →", "Previous / next item in the media viewer"),
     ("? / Ctrl+/", "Keyboard shortcuts (? when not typing)"),
-    ("Ctrl+Shift+L", "Lock ZapFast (with an app lock password)"),
-    ("Ctrl+W", "Close the window (ZapFast remains in the tray)"),
+    ("Ctrl+Shift+L", "Lock Syntonic (with an app lock password)"),
+    ("Ctrl+W", "Close the window (Syntonic remains in the tray)"),
     ("Ctrl+Q", "Quit"),
 ];
 
@@ -1571,11 +1571,11 @@ pub fn does(locale: crate::i18n::Locale, what: &'static str) -> std::borrow::Cow
         "Keyboard shortcuts (? when not typing)" => {
             gettext(locale, "Keyboard shortcuts (? when not typing)")
         }
-        "Lock ZapFast (with an app lock password)" => {
-            gettext(locale, "Lock ZapFast (with an app lock password)")
+        "Lock Syntonic (with an app lock password)" => {
+            gettext(locale, "Lock Syntonic (with an app lock password)")
         }
-        "Close the window (ZapFast remains in the tray)" => {
-            gettext(locale, "Close the window (ZapFast remains in the tray)")
+        "Close the window (Syntonic remains in the tray)" => {
+            gettext(locale, "Close the window (Syntonic remains in the tray)")
         }
         "Quit" => gettext(locale, "Quit"),
         other => other.into(),

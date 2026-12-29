@@ -3,12 +3,12 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: ZapFast\n"
+"Project-Id-Version: Syntonic\n"
 "Report-Msgid-Bugs-To: https://github.com/crmne/zapfast/issues/new?"
 "template=translation.yml\n"
 "POT-Creation-Date: 2026-12-27 17:41+0100\n"
 "PO-Revision-Date: 2026-11-27 00:00+0000\n"
-"Last-Translator: ZapFast contributors\n"
+"Last-Translator: Syntonic contributors\n"
 "Language-Team: European Portuguese\n"
 "Language: pt_PT\n"
 "MIME-Version: 1.0\n"
@@ -24,8 +24,8 @@ msgstr "todos"
 
 #: src/macos.rs:54
 #, fuzzy
-msgid "About ZapFast"
-msgstr "Atualizar o ZapFast"
+msgid "About Syntonic"
+msgstr "Atualizar o Syntonic"
 
 #: src/macos.rs:58
 #, fuzzy
@@ -34,13 +34,13 @@ msgstr "Definições"
 
 #: src/macos.rs:64
 #, fuzzy
-msgid "Hide ZapFast"
-msgstr "Atualizar o ZapFast"
+msgid "Hide Syntonic"
+msgstr "Atualizar o Syntonic"
 
 #: src/macos.rs:70
 #, fuzzy
-msgid "Quit ZapFast"
-msgstr "Atualizar o ZapFast"
+msgid "Quit Syntonic"
+msgstr "Atualizar o Syntonic"
 
 #: src/macos.rs:74
 #, fuzzy
@@ -128,8 +128,8 @@ msgstr "Zoom"
 
 #: src/macos.rs:154
 #, fuzzy
-msgid "Show ZapFast"
-msgstr "Atualizar o ZapFast"
+msgid "Show Syntonic"
+msgstr "Atualizar o Syntonic"
 
 #: src/macos.rs:158
 msgid "Help"
@@ -142,8 +142,8 @@ msgstr "Atalhos de teclado"
 
 #: src/macos.rs:165
 #, fuzzy
-msgid "ZapFast Help"
-msgstr "O ZapFast está bloqueado"
+msgid "Syntonic Help"
+msgstr "O Syntonic está bloqueado"
 
 #: src/new_group.rs:191 src/ui/new_group.rs:347
 msgid "Enter a name for the group."
@@ -1157,8 +1157,8 @@ msgid "You left this channel"
 msgstr "Saiu deste canal"
 
 #: src/ui/conversation.rs:1632
-msgid "Channels are read-only in ZapFast"
-msgstr "Os canais são só de leitura no ZapFast"
+msgid "Channels are read-only in Syntonic"
+msgstr "Os canais são só de leitura no Syntonic"
 
 #: src/ui/conversation.rs:1655
 msgid "You left this group"
@@ -1414,7 +1414,7 @@ msgstr "não enviada"
 
 #: src/ui/conversation.rs:7875 src/ui/conversation.rs:8068
 msgid ""
-"This message could not be sent, and ZapFast will not retry it. Send it again "
+"This message could not be sent, and Syntonic will not retry it. Send it again "
 "yourself."
 msgstr ""
 
@@ -1905,18 +1905,18 @@ msgstr "Configurar conversas trancadas"
 #: src/ui/dialogs.rs:381
 msgid ""
 "Choose a local code to open the Locked tab. It is separate from your phone's "
-"code. This hides chats in ZapFast, it does not add another encryption layer."
+"code. This hides chats in Syntonic, it does not add another encryption layer."
 msgstr ""
 "Escolha um código local para abrir o separador Trancadas. É diferente do "
-"código do telemóvel. Isto oculta conversas no ZapFast, não acrescenta outra "
+"código do telemóvel. Isto oculta conversas no Syntonic, não acrescenta outra "
 "camada de encriptação."
 
 #: src/ui/dialogs.rs:386
 msgid ""
-"Enter your local ZapFast code. Leaving the Locked tab or closing the window "
+"Enter your local Syntonic code. Leaving the Locked tab or closing the window "
 "locks it again."
 msgstr ""
-"Introduza o seu código local do ZapFast. Sair do separador Trancadas ou "
+"Introduza o seu código local do Syntonic. Sair do separador Trancadas ou "
 "fechar a janela volta a trancá-lo."
 
 #: src/ui/dialogs.rs:397
@@ -1956,12 +1956,12 @@ msgstr "Trancar esta conversa?"
 msgid ""
 "This moves the chat to the Locked tab, hiding it from the normal chat list, "
 "search, unread badges, and notifications. The lock status also syncs to your "
-"phone. Open Locked with a separate local ZapFast code to read it."
+"phone. Open Locked with a separate local Syntonic code to read it."
 msgstr ""
 "Isto move a conversa para o separador Trancadas e oculta-a da lista normal "
 "de conversas, da pesquisa, dos contadores de não lidas e das notificações. O "
 "estado de trancada também é sincronizado com o telemóvel. Abra Trancadas com "
-"um código local do ZapFast à parte para a ler."
+"um código local do Syntonic à parte para a ler."
 
 #: src/ui/dialogs.rs:517 src/ui/dialogs.rs:645 src/ui/new_group.rs:165
 msgid "Search contacts"
@@ -2189,14 +2189,14 @@ msgstr "Recomeçar?"
 
 #: src/ui/dialogs.rs:1856
 msgid ""
-"ZapFast keeps your unreadable archive as a separate file, creates a new one, "
+"Syntonic keeps your unreadable archive as a separate file, creates a new one, "
 "and asks you to link again. Linking again brings back recent history from "
-"your phone. Afterwards, remove the old ZapFast entry under Linked devices on "
+"your phone. Afterwards, remove the old Syntonic entry under Linked devices on "
 "your phone."
 msgstr ""
-"O ZapFast guarda o seu arquivo ilegível como um ficheiro à parte, cria um "
+"O Syntonic guarda o seu arquivo ilegível como um ficheiro à parte, cria um "
 "novo e pede-lhe que associe novamente. Ao associar novamente, o histórico "
-"recente volta do telemóvel. Depois, remova a entrada antiga do ZapFast em "
+"recente volta do telemóvel. Depois, remova a entrada antiga do Syntonic em "
 "Dispositivos associados no telemóvel."
 
 #: src/ui/dialogs.rs:1860
@@ -2639,9 +2639,9 @@ msgstr "Barra de título personalizada"
 
 #: src/ui/settings.rs:530
 msgid ""
-"Draw ZapFast's own title bar and window buttons instead of the desktop's."
+"Draw Syntonic's own title bar and window buttons instead of the desktop's."
 msgstr ""
-"Desenhar a barra de título e os botões da janela do próprio ZapFast em vez "
+"Desenhar a barra de título e os botões da janela do próprio Syntonic em vez "
 "dos do ambiente de trabalho."
 
 #: src/ui/settings.rs:538
@@ -2812,10 +2812,10 @@ msgstr "Gerir"
 
 #: src/ui/settings.rs:754
 msgid ""
-"Could not load your account privacy. Trying again when ZapFast reconnects."
+"Could not load your account privacy. Trying again when Syntonic reconnects."
 msgstr ""
 "Não foi possível carregar a privacidade da sua conta. Será tentado novamente "
-"quando o ZapFast voltar a ligar-se."
+"quando o Syntonic voltar a ligar-se."
 
 #: src/ui/settings.rs:759
 msgid "Connect to WhatsApp to change your account privacy."
@@ -2839,7 +2839,7 @@ msgid "Show in the menu bar"
 msgstr "Mostrar na conversa"
 
 #: src/ui/settings.rs:815
-msgid "Closing the window keeps ZapFast in the Dock. Quit with Ctrl+Q."
+msgid "Closing the window keeps Syntonic in the Dock. Quit with Ctrl+Q."
 msgstr ""
 
 #: src/ui/settings.rs:821
@@ -2871,9 +2871,9 @@ msgid "Check for updates"
 msgstr "Procurar atualizações"
 
 #: src/ui/settings.rs:861
-msgid "Asks GitHub once a day, sending only the ZapFast version."
+msgid "Asks GitHub once a day, sending only the Syntonic version."
 msgstr ""
-"Consulta o GitHub uma vez por dia, enviando apenas a versão do ZapFast."
+"Consulta o GitHub uma vez por dia, enviando apenas a versão do Syntonic."
 
 #: src/ui/settings.rs:866
 msgid "Check for updates now"
@@ -2890,10 +2890,10 @@ msgstr "Transferir atualizações automaticamente"
 #: src/ui/settings.rs:885
 msgid ""
 "You still choose when to restart. Package managers and Flatpak update "
-"ZapFast themselves."
+"Syntonic themselves."
 msgstr ""
 "Continua a escolher quando reiniciar. Os gestores de pacotes e o Flatpak "
-"atualizam o ZapFast por si próprios."
+"atualizam o Syntonic por si próprios."
 
 #: src/ui/settings.rs:898
 msgid ""
@@ -3048,10 +3048,10 @@ msgstr "Bloquear após"
 
 #: src/ui/settings.rs:1133
 msgid ""
-"Time without using ZapFast, also counted while it is in the tray. "
+"Time without using Syntonic, also counted while it is in the tray. "
 "Ctrl+Shift+L locks it at once."
 msgstr ""
-"Tempo sem usar o ZapFast, contado também enquanto está na área de "
+"Tempo sem usar o Syntonic, contado também enquanto está na área de "
 "notificação. Ctrl+Shift+L bloqueia-o de imediato."
 
 #: src/ui/settings.rs:1176
@@ -3650,19 +3650,19 @@ msgstr "Chamada recebida"
 #: src/app/calls.rs:712
 #, rust-format
 msgid ""
-"{caller} is calling {group}. ZapFast can't join group calls yet: answer on "
+"{caller} is calling {group}. Syntonic can't join group calls yet: answer on "
 "your phone."
 msgstr ""
-"{caller} está a ligar para {group}. O ZapFast ainda não consegue entrar em "
+"{caller} está a ligar para {group}. O Syntonic ainda não consegue entrar em "
 "chamadas de grupo: atenda no seu telemóvel."
 
 #: src/app/calls.rs:723
 #, rust-format
 msgid ""
-"{caller} is calling you and others. ZapFast can't join group calls yet: "
+"{caller} is calling you and others. Syntonic can't join group calls yet: "
 "answer on your phone."
 msgstr ""
-"{caller} está a ligar-lhe a si e a outras pessoas. O ZapFast ainda não "
+"{caller} está a ligar-lhe a si e a outras pessoas. O Syntonic ainda não "
 "consegue entrar em chamadas de grupo: atenda no seu telemóvel."
 
 #. Translators: {name} is replaced by the author's name, shown as a link.
@@ -3766,12 +3766,12 @@ msgstr "Introduza um número de telefone internacional válido"
 
 #: src/app.rs:1701 src/app.rs:3039 src/app.rs:25095
 #, fuzzy
-msgid "Show or hide ZapFast"
+msgid "Show or hide Syntonic"
 msgstr "Mostrar na conversa"
 
 #: src/app.rs:1702 src/app.rs:3041 src/app.rs:25099
 #, fuzzy
-msgid "Lock ZapFast"
+msgid "Lock Syntonic"
 msgstr "Trancar conversa"
 
 #: src/app.rs:1704 src/app.rs:3042 src/app.rs:25105 src/ui/keys.rs:1580
@@ -3888,8 +3888,8 @@ msgstr "Não foi possível usar esta imagem."
 
 #: src/app.rs:6554
 #, fuzzy, rust-format
-msgid "ZapFast {} is available"
-msgstr "O ZapFast {version} está disponível"
+msgid "Syntonic {} is available"
+msgstr "O Syntonic {version} está disponível"
 
 #: src/app.rs:6634 src/app.rs:13119 src/backend/worker.rs:9787
 msgid "This file is no longer on this computer. Download it again."
@@ -3908,9 +3908,9 @@ msgstr ""
 "sua conta. Peça a alguém do grupo para ligar e atenda aqui."
 
 #: src/app.rs:6648 src/app.rs:10473
-msgid "ZapFast can't join group calls yet: open the link on your phone."
+msgid "Syntonic can't join group calls yet: open the link on your phone."
 msgstr ""
-"O ZapFast ainda não consegue entrar em chamadas de grupo: abra a ligação no "
+"O Syntonic ainda não consegue entrar em chamadas de grupo: abra a ligação no "
 "seu telemóvel."
 
 #: src/app.rs:6654
@@ -3957,9 +3957,9 @@ msgstr ""
 "Não foi possível confirmar o desarquivamento no WhatsApp. Tente novamente"
 
 #: src/app.rs:6730
-msgid "WhatsApp updated this chat, but ZapFast could not save the change"
+msgid "WhatsApp updated this chat, but Syntonic could not save the change"
 msgstr ""
-"O WhatsApp atualizou esta conversa, mas o ZapFast não conseguiu guardar a "
+"O WhatsApp atualizou esta conversa, mas o Syntonic não conseguiu guardar a "
 "alteração"
 
 #: src/app.rs:6818
@@ -3981,8 +3981,8 @@ msgid "Unblock this contact to send messages."
 msgstr "Desbloqueie este contacto para enviar mensagens."
 
 #: src/app.rs:7757
-msgid "Not sent: ZapFast is not connected to WhatsApp."
-msgstr "Não enviada: o ZapFast não está ligado ao WhatsApp."
+msgid "Not sent: Syntonic is not connected to WhatsApp."
+msgstr "Não enviada: o Syntonic não está ligado ao WhatsApp."
 
 #: src/app.rs:7761
 msgid ""
@@ -4036,7 +4036,7 @@ msgstr ""
 
 #: src/app.rs:10216
 #, fuzzy
-msgid "ZapFast could not display this file"
+msgid "Syntonic could not display this file"
 msgstr "Não foi possível usar esta imagem"
 
 #: src/app.rs:10457
@@ -4046,8 +4046,8 @@ msgstr "Esta sondagem já não está disponível."
 
 #: src/app.rs:10483
 #, fuzzy
-msgid "This link type cannot be opened from ZapFast"
-msgstr "Não foi possível mostrar esta imagem no ZapFast."
+msgid "This link type cannot be opened from Syntonic"
+msgstr "Não foi possível mostrar esta imagem no Syntonic."
 
 #: src/app.rs:10514 src/app.rs:15354
 #, fuzzy
@@ -4074,8 +4074,8 @@ msgstr "A enviar…"
 
 #: src/app.rs:12018 src/ui/labels.rs:248
 #, rust-format
-msgid "You have {limit} labels, the most ZapFast keeps."
-msgstr "Tem {limit} etiquetas, o máximo que o ZapFast guarda."
+msgid "You have {limit} labels, the most Syntonic keeps."
+msgstr "Tem {limit} etiquetas, o máximo que o Syntonic guarda."
 
 #: src/app.rs:12211
 msgid "No chat open"
@@ -4125,7 +4125,7 @@ msgid "For safety, open this file yourself from its folder"
 msgstr ""
 
 #: src/app.rs:13554
-msgid "Allow ZapFast in System Settings, under Login Items."
+msgid "Allow Syntonic in System Settings, under Login Items."
 msgstr ""
 
 #: src/app.rs:13563
@@ -4653,11 +4653,11 @@ msgstr "Atalhos de teclado"
 
 #: src/ui/keys.rs:1575
 #, fuzzy
-msgid "Lock ZapFast (with an app lock password)"
+msgid "Lock Syntonic (with an app lock password)"
 msgstr "Definir a palavra-passe de bloqueio da aplicação"
 
 #: src/ui/keys.rs:1578
-msgid "Close the window (ZapFast remains in the tray)"
+msgid "Close the window (Syntonic remains in the tray)"
 msgstr ""
 
 #: src/privacy.rs:42
@@ -4845,16 +4845,16 @@ msgid "Play motion photo"
 msgstr "Reproduzir fotografia com movimento"
 
 #: src/ui/image_preview.rs:1302
-msgid "This image could not be displayed in ZapFast."
-msgstr "Não foi possível mostrar esta imagem no ZapFast."
+msgid "This image could not be displayed in Syntonic."
+msgstr "Não foi possível mostrar esta imagem no Syntonic."
 
 #: src/ui/image_preview.rs:1305
 msgid "Open externally"
-msgstr "Abrir fora do ZapFast"
+msgstr "Abrir fora do Syntonic"
 
 #: src/ui/lock.rs:18
-msgid "ZapFast is locked"
-msgstr "O ZapFast está bloqueado"
+msgid "Syntonic is locked"
+msgstr "O Syntonic está bloqueado"
 
 #: src/ui/lock.rs:24
 msgid "Unlinking this computer…"
@@ -4862,29 +4862,29 @@ msgstr "A desassociar este computador…"
 
 #: src/ui/lock.rs:36
 msgid ""
-"ZapFast could not delete the chats stored here, so the app lock stays on. "
-"Quit ZapFast, start it again, and unlink then"
+"Syntonic could not delete the chats stored here, so the app lock stays on. "
+"Quit Syntonic, start it again, and unlink then"
 msgstr ""
-"O ZapFast não conseguiu eliminar as conversas guardadas aqui, por isso o "
-"bloqueio da aplicação continua ativo. Feche o ZapFast, volte a abri-lo e "
+"O Syntonic não conseguiu eliminar as conversas guardadas aqui, por isso o "
+"bloqueio da aplicação continua ativo. Feche o Syntonic, volte a abri-lo e "
 "desassocie depois"
 
 #: src/ui/lock.rs:46
 msgid ""
-"The key to ZapFast's message archive is missing, so it cannot be cleared. "
-"Restore the original keyring, start ZapFast again, and unlink then"
+"The key to Syntonic's message archive is missing, so it cannot be cleared. "
+"Restore the original keyring, start Syntonic again, and unlink then"
 msgstr ""
-"Falta a chave do arquivo de mensagens do ZapFast, por isso não é possível "
-"limpá-lo. Restaure o porta-chaves original, volte a abrir o ZapFast e "
+"Falta a chave do arquivo de mensagens do Syntonic, por isso não é possível "
+"limpá-lo. Restaure o porta-chaves original, volte a abrir o Syntonic e "
 "desassocie depois"
 
 #: src/ui/lock.rs:51
 msgid ""
-"ZapFast cannot read its message archive, so it cannot clear it. Unlock your "
-"keyring if it is locked, quit ZapFast, start it again, and unlink then"
+"Syntonic cannot read its message archive, so it cannot clear it. Unlock your "
+"keyring if it is locked, quit Syntonic, start it again, and unlink then"
 msgstr ""
-"O ZapFast não consegue ler o seu arquivo de mensagens, por isso não o pode "
-"limpar. Desbloqueie o porta-chaves se estiver bloqueado, feche o ZapFast, "
+"O Syntonic não consegue ler o seu arquivo de mensagens, por isso não o pode "
+"limpar. Desbloqueie o porta-chaves se estiver bloqueado, feche o Syntonic, "
 "volte a abri-lo e desassocie depois"
 
 #: src/ui/lock.rs:77
@@ -4970,8 +4970,8 @@ msgstr "Conversas individuais e grupos"
 
 #: src/main.rs:588
 msgid ""
-"ZapFast could not start because the graphics driver does not offer OpenGL "
-"2.1 or newer, which ZapFast needs to draw its window.\n"
+"Syntonic could not start because the graphics driver does not offer OpenGL "
+"2.1 or newer, which Syntonic needs to draw its window.\n"
 "\n"
 "Install the current driver from the maker of the graphics chip (Intel, AMD "
 "or NVIDIA). The Microsoft Basic Display Adapter, some virtual machines and "
@@ -4979,7 +4979,7 @@ msgid ""
 msgstr ""
 
 #: src/main.rs:592
-msgid "ZapFast could not start."
+msgid "Syntonic could not start."
 msgstr ""
 
 #: src/main.rs:599
@@ -5005,7 +5005,7 @@ msgstr "Não foi possível obter a ligação de convite."
 #: src/backend/worker.rs:153
 #, fuzzy
 msgid "This picture could not be read"
-msgstr "Não foi possível mostrar esta imagem no ZapFast."
+msgstr "Não foi possível mostrar esta imagem no Syntonic."
 
 #: src/backend/worker.rs:156
 msgid "This picture is too large to draw on"
@@ -5120,11 +5120,11 @@ msgid "Archive has no parent directory"
 msgstr ""
 
 #: src/backend/worker.rs:284 src/backend/worker.rs:22376
-msgid "The OS keyring could not open ZapFast's archive key"
+msgid "The OS keyring could not open Syntonic's archive key"
 msgstr ""
 
 #: src/backend/worker.rs:288 src/backend/worker.rs:22379
-msgid "Unlock your OS keyring and restart ZapFast"
+msgid "Unlock your OS keyring and restart Syntonic"
 msgstr ""
 
 #: src/backend/worker.rs:292
@@ -5328,9 +5328,9 @@ msgstr ""
 
 #: src/backend/worker.rs:5375
 #, fuzzy
-msgid "WhatsApp rejected this version of ZapFast. Update the app"
+msgid "WhatsApp rejected this version of Syntonic. Update the app"
 msgstr ""
-"O WhatsApp atualizou esta conversa, mas o ZapFast não conseguiu guardar a "
+"O WhatsApp atualizou esta conversa, mas o Syntonic não conseguiu guardar a "
 "alteração"
 
 #: src/backend/worker.rs:5774
@@ -5374,7 +5374,7 @@ msgstr ""
 
 #: src/backend/worker.rs:8790 src/backend/worker.rs:12146
 #, fuzzy
-msgid "This conversation is read-only in ZapFast"
+msgid "This conversation is read-only in Syntonic"
 msgstr "Esta conversa é só de leitura"
 
 #: src/backend/worker.rs:9229
@@ -5502,8 +5502,8 @@ msgstr ""
 #: src/backend/worker/calls.rs:267 src/backend/worker/calls.rs:342
 #: src/backend/worker/calls.rs:425
 #, fuzzy
-msgid "ZapFast is not connected to WhatsApp"
-msgstr "Não enviada: o ZapFast não está ligado ao WhatsApp."
+msgid "Syntonic is not connected to WhatsApp"
+msgstr "Não enviada: o Syntonic não está ligado ao WhatsApp."
 
 #: src/backend/worker.rs:10498
 #, fuzzy, rust-format
@@ -5532,9 +5532,9 @@ msgstr "Não foi possível ler esta conversa. Tente novamente"
 
 #: src/backend/worker.rs:10688
 #, fuzzy
-msgid "The phone cleared this chat, but ZapFast could not clear it here"
+msgid "The phone cleared this chat, but Syntonic could not clear it here"
 msgstr ""
-"O WhatsApp atualizou esta conversa, mas o ZapFast não conseguiu guardar a "
+"O WhatsApp atualizou esta conversa, mas o Syntonic não conseguiu guardar a "
 "alteração"
 
 #: src/backend/worker.rs:10698
@@ -5741,7 +5741,7 @@ msgstr ""
 
 #: src/backend/worker.rs:14135
 msgid ""
-"WhatsApp accepted the deletion, but ZapFast could not remove its copy. Local "
+"WhatsApp accepted the deletion, but Syntonic could not remove its copy. Local "
 "cleanup is saved for restart or reconnect"
 msgstr ""
 
@@ -5913,7 +5913,7 @@ msgid "Text file"
 msgstr "Abrir ficheiro"
 
 #: src/backend/worker/chat_export.rs:233
-msgid "Choose a folder outside ZapFast's application data"
+msgid "Choose a folder outside Syntonic's application data"
 msgstr ""
 
 #: src/backend/worker/device_store.rs:21
@@ -5937,7 +5937,7 @@ msgstr ""
 #: src/backend/worker/interactive/replies.rs:254
 #, fuzzy
 msgid ""
-"This option is unavailable in ZapFast. Open the message in WhatsApp Web or "
+"This option is unavailable in Syntonic. Open the message in WhatsApp Web or "
 "on your phone."
 msgstr "Abra esta opção no WhatsApp Web ou no seu telemóvel"
 
@@ -6434,8 +6434,8 @@ msgstr "A carregar o histórico de conversas…"
 
 #: src/ui/mod.rs:633
 #, rust-format
-msgid "ZapFast {version} is available"
-msgstr "O ZapFast {version} está disponível"
+msgid "Syntonic {version} is available"
+msgstr "O Syntonic {version} está disponível"
 
 #: src/ui/mod.rs:650
 #, rust-format
@@ -6715,8 +6715,8 @@ msgid "Participant details are not available yet"
 msgstr "Os detalhes dos participantes ainda não estão disponíveis"
 
 #: src/ui/update.rs:25 src/ui/update.rs:38
-msgid "Update ZapFast"
-msgstr "Atualizar o ZapFast"
+msgid "Update Syntonic"
+msgstr "Atualizar o Syntonic"
 
 #: src/ui/update.rs:49
 msgid "Close update"
@@ -6745,10 +6745,10 @@ msgstr "Pronto para instalar"
 
 #: src/ui/update.rs:112
 msgid ""
-"Finish any unsent messages or recordings before restarting. ZapFast will "
+"Finish any unsent messages or recordings before restarting. Syntonic will "
 "briefly disconnect, then reconnect automatically."
 msgstr ""
-"Termine as mensagens ou gravações por enviar antes de reiniciar. O ZapFast "
+"Termine as mensagens ou gravações por enviar antes de reiniciar. O Syntonic "
 "vai desligar-se brevemente e depois voltar a ligar-se automaticamente."
 
 #: src/ui/update.rs:118

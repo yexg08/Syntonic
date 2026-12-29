@@ -279,13 +279,13 @@ fn archive_failure(locale: crate::i18n::Locale, error: &anyhow::Error) -> String
                     locale,
                     "Archive has no parent directory",
                 ),
-                "The OS keyring could not open ZapFast's archive key" => crate::i18n::gettext(
+                "The OS keyring could not open Syntonic's archive key" => crate::i18n::gettext(
                     locale,
-                    "The OS keyring could not open ZapFast's archive key",
+                    "The OS keyring could not open Syntonic's archive key",
                 ),
-                "Unlock your OS keyring and restart ZapFast" => crate::i18n::gettext(
+                "Unlock your OS keyring and restart Syntonic" => crate::i18n::gettext(
                     locale,
-                    "Unlock your OS keyring and restart ZapFast",
+                    "Unlock your OS keyring and restart Syntonic",
                 ),
                 "The archive key in the OS keyring is invalid" => crate::i18n::gettext(
                     locale,
@@ -1160,9 +1160,9 @@ fn registered_number(typed: &str, jid: &Jid, pn_jid: Option<&Jid>) -> String {
 fn device_name() -> String {
     let host = crate::util::hostname();
     if host.is_empty() {
-        "ZapFast".to_owned()
+        "Syntonic".to_owned()
     } else {
-        format!("ZapFast ({host})")
+        format!("Syntonic ({host})")
     }
 }
 
@@ -5369,7 +5369,7 @@ impl Worker {
                 self.set_status(LinkStatus::Failed(
                     crate::i18n::gettext(
                         self.locale,
-                        "WhatsApp rejected this version of ZapFast. Update the app",
+                        "WhatsApp rejected this version of Syntonic. Update the app",
                     )
                     .into_owned(),
                 ));
@@ -8784,7 +8784,7 @@ impl Worker {
                 return;
             }
             let error =
-                crate::i18n::gettext(self.locale, "This conversation is read-only in ZapFast")
+                crate::i18n::gettext(self.locale, "This conversation is read-only in Syntonic")
                     .into_owned();
             if matches!(&command, Command::CreatePoll { .. }) {
                 self.emit(Event::PollCreated {
@@ -10295,7 +10295,7 @@ impl Worker {
                         target,
                         result: Err(crate::i18n::gettext(
                             self.locale,
-                            "ZapFast is not connected to WhatsApp",
+                            "Syntonic is not connected to WhatsApp",
                         )
                         .into_owned()),
                     });
@@ -10331,7 +10331,7 @@ impl Worker {
                         target,
                         result: Err(crate::i18n::gettext(
                             self.locale,
-                            "ZapFast is not connected to WhatsApp",
+                            "Syntonic is not connected to WhatsApp",
                         )
                         .into_owned()),
                     });
@@ -10690,7 +10690,7 @@ impl Worker {
                         self.emit(Event::Error(
                             crate::i18n::gettext(
                                 self.locale,
-                                "The phone cleared this chat, but ZapFast could not clear it here",
+                                "The phone cleared this chat, but Syntonic could not clear it here",
                             )
                             .into_owned(),
                         ));
@@ -12148,7 +12148,7 @@ impl Worker {
             self.emit_chat(&job.0);
             if !reported_read_only {
                 self.emit(Event::Error(
-                    crate::i18n::gettext(self.locale, "This conversation is read-only in ZapFast")
+                    crate::i18n::gettext(self.locale, "This conversation is read-only in Syntonic")
                         .into_owned(),
                 ));
                 reported_read_only = true;
@@ -14137,7 +14137,7 @@ impl Worker {
                 }
             }
             Err(_) => {
-                self.emit(Event::Error(crate::i18n::gettext(self.locale, "WhatsApp accepted the deletion, but ZapFast could not remove its copy. Local cleanup is saved for restart or reconnect").into_owned()));
+                self.emit(Event::Error(crate::i18n::gettext(self.locale, "WhatsApp accepted the deletion, but Syntonic could not remove its copy. Local cleanup is saved for restart or reconnect").into_owned()));
                 RemovalHere::Failed
             }
         }
@@ -21955,7 +21955,7 @@ mod tests {
         client
             .persistence_manager()
             .process_command(whatsapp_rust::store::commands::DeviceCommand::SetPushName(
-                "ZapFast".to_owned(),
+                "Syntonic".to_owned(),
             ))
             .await;
         worker.client = Some(client);
@@ -22390,17 +22390,17 @@ mod tests {
         );
         assert_eq!(sticker_failure(locale, "access denied"), "access denied");
         let error = anyhow::Error::new(std::io::Error::other("locked"))
-            .context("Unlock your OS keyring and restart ZapFast")
-            .context("The OS keyring could not open ZapFast's archive key");
+            .context("Unlock your OS keyring and restart Syntonic")
+            .context("The OS keyring could not open Syntonic's archive key");
         assert_eq!(
             archive_failure(locale, &error),
             [
                 crate::i18n::gettext(
                     locale,
-                    "The OS keyring could not open ZapFast's archive key",
+                    "The OS keyring could not open Syntonic's archive key",
                 )
                 .into_owned(),
-                crate::i18n::gettext(locale, "Unlock your OS keyring and restart ZapFast")
+                crate::i18n::gettext(locale, "Unlock your OS keyring and restart Syntonic")
                     .into_owned(),
                 "locked".to_owned(),
             ]
@@ -22423,8 +22423,8 @@ mod tests {
                 assert_eq!(archive_status(locale, &error), LinkStatus::KeyLost(said));
             }
             for recoverable in [
-                "Unlock your OS keyring and restart ZapFast",
-                "The OS keyring could not open ZapFast's archive key",
+                "Unlock your OS keyring and restart Syntonic",
+                "The OS keyring could not open Syntonic's archive key",
             ] {
                 let error = anyhow::anyhow!("locked").context(recoverable);
                 let said = archive_failure(locale, &error);
@@ -22492,7 +22492,7 @@ mod tests {
             "DROP", "ALTER", "BEGIN",
         ];
         // Only logged by the worker, so never shown.
-        const ONLY_LOGGED: [&str; 1] = ["Only packs made in ZapFast can change"];
+        const ONLY_LOGGED: [&str; 1] = ["Only packs made in Syntonic can change"];
         const SAID: &str = include_str!("worker.rs");
         for source in [
             include_str!("../archive/encryption.rs"),
@@ -22721,9 +22721,9 @@ mod tests {
             .handle_command(Command::SetDownloadFolder(Some(root.path().to_owned())))
             .await;
         for name in others {
-            assert!(root.path().join(name).exists(), "{name} is not ZapFast's");
+            assert!(root.path().join(name).exists(), "{name} is not Syntonic's");
         }
-        assert!(!ours.exists(), "ZapFast's own leftover is swept");
+        assert!(!ours.exists(), "Syntonic's own leftover is swept");
     }
 
     /// A local staging failure switches to a writable cache before any network transfer.
@@ -26010,7 +26010,7 @@ mod receipt_tests {
         assert_eq!(id, "allowed");
         assert_eq!(job.0, PEER);
         let errors = std::iter::from_fn(|| events.try_recv().ok())
-            .filter(|event| matches!(event, Event::Error(reason) if reason == "This conversation is read-only in ZapFast"))
+            .filter(|event| matches!(event, Event::Error(reason) if reason == "This conversation is read-only in Syntonic"))
             .count();
         assert_eq!(errors, 1, "skipped jobs report one error per advance");
         assert_eq!(

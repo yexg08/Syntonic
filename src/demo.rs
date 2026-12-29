@@ -6143,7 +6143,7 @@ mod tests {
         let failed = crate::backend::LinkStatus::Failed("unreadable".into());
         let key_lost = crate::backend::LinkStatus::KeyLost("no key".into());
         for (link, kept, helps) in [
-            (failed.clone(), false, "quit ZapFast"),
+            (failed.clone(), false, "quit Syntonic"),
             (key_lost, false, "original keyring"),
             (failed, true, "could not delete the chats"),
         ] {
@@ -7999,7 +7999,7 @@ mod tests {
             .filter_map(|(_, node)| node.label().or_else(|| node.value()))
             .collect();
         assert!(
-            !labels.contains(&"Locked chats are read-only in ZapFast"),
+            !labels.contains(&"Locked chats are read-only in Syntonic"),
             "{labels:?}"
         );
         assert!(!labels.contains(&"admins"));

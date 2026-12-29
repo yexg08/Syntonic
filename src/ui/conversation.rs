@@ -295,7 +295,7 @@ fn empty(app: &mut App, ui: &mut egui::Ui) {
     ui.painter().bidi_text(
         center,
         Align2::CENTER_CENTER,
-        "ZapFast",
+        "Syntonic",
         theme::bold(24.0),
         palette.text,
     );
@@ -1629,7 +1629,7 @@ fn composer(app: &mut App, ui: &mut egui::Ui, chat: &Chat, review_send: Option<b
                             } else {
                                 crate::i18n::gettext(
                                     app.locale,
-                                    "Channels are read-only in ZapFast",
+                                    "Channels are read-only in Syntonic",
                                 )
                             }
                             .as_ref(),
@@ -7872,7 +7872,7 @@ fn footer_over_picture(
         );
         let hint = crate::i18n::gettext(
             view.locale,
-            "This message could not be sent, and ZapFast will not retry it. Send it again yourself.",
+            "This message could not be sent, and Syntonic will not retry it. Send it again yourself.",
         );
         response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Label, true, hint.as_ref()));
         response.bidi_hover_text(hint);
@@ -8065,7 +8065,7 @@ fn footer(
         );
         let hint = crate::i18n::gettext(
             view.locale,
-            "This message could not be sent, and ZapFast will not retry it. Send it again yourself.",
+            "This message could not be sent, and Syntonic will not retry it. Send it again yourself.",
         );
         response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Label, true, hint.as_ref()));
         response.bidi_hover_text(hint);

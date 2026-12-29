@@ -506,7 +506,7 @@ impl<T: std::io::Read + std::io::Seek + Send + Sync> ReadSeek for T {}
 /// ("Type a message").
 pub fn locked_lines(locale: crate::i18n::Locale) -> (String, String) {
     (
-        "ZapFast".to_owned(),
+        "Syntonic".to_owned(),
         // Translators: the body of a notification that hides who wrote and
         // what: a message has arrived.
         crate::i18n::pgettext(locale, "notification", "New message").into_owned(),
@@ -554,7 +554,7 @@ fn notification_app_id() -> &'static str {
     if cfg!(target_os = "macos") {
         MACOS_BUNDLE_ID
     } else {
-        "me.paolino.zapfast"
+        "io.github.yexg08.syntonic"
     }
 }
 
@@ -581,14 +581,14 @@ fn deliver(
     };
     let client = match CLIENT.get_or_init(|| {
         Client::new(
-            App::new(notification_app_id(), "ZapFast")
-                .desktop_entry("zapfast")
-                .icon("zapfast")
+            App::new(notification_app_id(), "Syntonic")
+                .desktop_entry("syntonic")
+                .icon("syntonic")
                 // ZapFast's green, the theme's accent, behind the logo on
                 // Windows toasts, so Windows 11's dark theme leaves it as drawn.
                 .logo(
                     include_bytes!("../packaging/macos/icon-1024.png"),
-                    [0x00, 0xa8, 0x84],
+                    [0xf4, 0xf1, 0xec],
                 ),
         )
     }) {
@@ -725,7 +725,7 @@ mod tests {
             .collect();
         assert_eq!(shortcuts.len(), 2);
         for shortcut in shortcuts {
-            assert!(shortcut.contains("AppUserModelID: \"me.paolino.zapfast\""));
+            assert!(shortcut.contains("AppUserModelID: \"io.github.yexg08.syntonic\""));
         }
     }
 
@@ -962,7 +962,7 @@ mod tests {
         notifications.show(
             crate::i18n::Locale::default(),
             "Ada Lovelace".into(),
-            "A test from ZapFast, with a picture".into(),
+            "A test from Syntonic, with a picture".into(),
             picture,
             NotificationSound::System,
             NotificationTarget {
@@ -984,11 +984,11 @@ mod tests {
             chat: "1@s.whatsapp.net".into(),
             message: Some("m1".into()),
         };
-        let click = Click::new(target.clone(), Some("gnome-shell/ZapFast/42".into()));
+        let click = Click::new(target.clone(), Some("gnome-shell/Syntonic/42".into()));
         assert_eq!(click.target, target);
         assert_eq!(
             click.activation,
-            Some(ActivationToken::new("gnome-shell/ZapFast/42".into()))
+            Some(ActivationToken::new("gnome-shell/Syntonic/42".into()))
         );
         assert!(
             !format!("{click:?}").contains("gnome-shell"),
