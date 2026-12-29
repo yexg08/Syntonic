@@ -27,7 +27,9 @@ pub fn active() -> bool {
 /// cannot be added to a window later, so macOS replaces the window when a
 /// theme changes this choice.
 pub fn transparent_window(messages: bool, see_through: bool) -> bool {
-    (messages && platform::may_show_through())
+    // en windows la ventana nace transparente (asi cambiar de estilo no la reemplaza)
+    cfg!(windows)
+        || (messages && platform::may_show_through())
         || (see_through && cfg!(any(target_os = "macos", target_os = "linux")))
 }
 
@@ -231,7 +233,7 @@ mod tests {
     /// Messages asks for a transparent one only where it can show through.
     #[test]
     fn opaque_themes_use_an_opaque_window() {
-        assert!(!transparent_window(false, false));
+        assert_eq!(transparent_window(false, false), cfg!(windows));
         assert_eq!(
             transparent_window(true, false),
             platform::may_show_through()
@@ -244,7 +246,7 @@ mod tests {
     fn a_see_through_theme_gets_a_transparent_window_on_linux() {
         assert_eq!(
             transparent_window(false, true),
-            cfg!(any(target_os = "macos", target_os = "linux"))
+            cfg!(any(windows, target_os = "macos", target_os = "linux"))
         );
         let glass = egui::Color32::from_rgba_premultiplied(0, 0, 0, 0);
         set_window_transparent(false);
