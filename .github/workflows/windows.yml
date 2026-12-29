@@ -32,5 +32,5 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: syntonic-windows
-          path: target/release/zapfast.exe
+          path: target/release/syntonic.exe
           if-no-files-found: error
