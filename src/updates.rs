@@ -25,13 +25,16 @@ pub enum CheckState {
     Failed(String),
 }
 
-// syntonic solo se actualiza desde sus propias releases
-pub const CONFIG: UpdateConfig = UpdateConfig::new(
-    "yexg08/Syntonic",
-    "Syntonic",
-    "syntonic",
-    env!("CARGO_PKG_VERSION"),
-);
+// syntonic solo se actualiza desde sus propias releases (firmadas por su flujo de GitHub)
+pub const CONFIG: UpdateConfig = UpdateConfig {
+    publisher_key: Some(include_str!("../assets/update-public-key.hex")),
+    ..UpdateConfig::new(
+        "yexg08/Syntonic",
+        "Syntonic",
+        "syntonic",
+        env!("CARGO_PKG_VERSION"),
+    )
+};
 
 /// An updater on the proxy-aware reqwest client.
 pub fn updater() -> anyhow::Result<Updater> {

@@ -25,12 +25,18 @@ jobs:
       - id: revisar
         env:
           GH_TOKEN: ${{ github.token }}
+          SYNTONIC_UPDATE_SIGNING_KEY: ${{ secrets.SYNTONIC_UPDATE_SIGNING_KEY }}
         run: |
           version=$(grep -m1 -E '^version[[:space:]]*=' Cargo.toml | sed -E 's/.*"([^"]+)".*/\1/')
           echo "version=$version" >> "$GITHUB_OUTPUT"
           publicar=no
+          echo prueba > /tmp/prueba.txt
           if gh release view "v$version" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
             echo "v$version ya esta publicada"
+          elif [ -z "$SYNTONIC_UPDATE_SIGNING_KEY" ]; then
+            echo "::warning::sin publicar v$version: falta el secreto SYNTONIC_UPDATE_SIGNING_KEY"
+          elif ! bash packaging/sign.sh /tmp/prueba.txt; then
+            echo "::warning::sin publicar v$version: el secreto no corresponde a assets/update-public-key.hex"
           elif [ "$GITHUB_REF" = "refs/heads/main" ]; then
             publicar=si
           fi
@@ -103,12 +109,14 @@ jobs:
         with:
           name: syntonic-instalador
           path: dist
-      - name: Publicar
+      - name: Firmar y publicar
         env:
           GH_TOKEN: ${{ github.token }}
+          SYNTONIC_UPDATE_SIGNING_KEY: ${{ secrets.SYNTONIC_UPDATE_SIGNING_KEY }}
           VERSION: ${{ needs.version.outputs.version }}
         run: |
           (cd dist && sha256sum ./*-setup.exe | sed 's# \./# #' > checksums.txt)
+          bash packaging/sign.sh dist/checksums.txt
           notas="packaging/release-notes/syntonic-v$VERSION.md"
           if [ ! -f "$notas" ]; then
             echo "Syntonic $VERSION para Windows" > /tmp/notas.md

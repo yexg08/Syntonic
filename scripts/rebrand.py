@@ -79,13 +79,16 @@ swap(
 
 # el actualizador nunca debe instalar nada del proyecto original
 updates = ROOT / "src/updates.rs"
-config = """// syntonic solo se actualiza desde sus propias releases
-pub const CONFIG: UpdateConfig = UpdateConfig::new(
-    "yexg08/Syntonic",
-    "Syntonic",
-    "syntonic",
-    env!("CARGO_PKG_VERSION"),
-);
+config = """// syntonic solo se actualiza desde sus propias releases (firmadas por su flujo de GitHub)
+pub const CONFIG: UpdateConfig = UpdateConfig {
+    publisher_key: Some(include_str!("../assets/update-public-key.hex")),
+    ..UpdateConfig::new(
+        "yexg08/Syntonic",
+        "Syntonic",
+        "syntonic",
+        env!("CARGO_PKG_VERSION"),
+    )
+};
 """
 text = read(updates)
 if "yexg08/Syntonic" not in text:
@@ -100,8 +103,12 @@ if "yexg08/Syntonic" not in text:
     text = text.replace("{MacConfig, ReqwestTransport, UpdateConfig}", "{ReqwestTransport, UpdateConfig}")
     text = text.replace('assert_eq!(CONFIG.slug, "zapfast");', 'assert_eq!(CONFIG.slug, "syntonic");')
     write(updates, text)
-swap("src/settings.rs", "check_for_updates: true,", "check_for_updates: false,")
-swap("src/settings.rs", "assert!(parsed.check_for_updates);", "assert!(!parsed.check_for_updates);")
+swap(
+    "src/settings.rs",
+    "            download_updates_automatically: false,\n            save_contacts_to_phone",
+    "            download_updates_automatically: true,\n            save_contacts_to_phone",
+)
+swap("src/settings.rs", "assert!(!parsed.download_updates_automatically);", "assert!(parsed.download_updates_automatically);")
 
 if missing:
     print("no encontrado (revisar a mano):")
