@@ -1,6 +1,7 @@
 name: Windows
 
-# compilacion para windows (el exe queda como artefacto para probarlo sin compilar en el PC)
+# cada push a main compila y arma el instalador
+# si la version de Cargo.toml todavia no tiene release tambien la publica
 on:
   push:
     branches: [main]
@@ -12,15 +13,38 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: windows-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
+  version:
+    name: hay version nueva
+    runs-on: ubuntu-latest
+    outputs:
+      publicar: ${{ steps.revisar.outputs.publicar }}
+      version: ${{ steps.revisar.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: revisar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(grep -m1 -E '^version[[:space:]]*=' Cargo.toml | sed -E 's/.*"([^"]+)".*/\1/')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          publicar=no
+          if gh release view "v$version" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "v$version ya esta publicada"
+          elif [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            publicar=si
+          fi
+          echo "publicar=$publicar" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: version
     runs-on: windows-latest
     # la primera compilacion no tiene cache y puede pasar de una hora
     timeout-minutes: 120
+    # un push nuevo cancela la compilacion vieja (la publicacion va aparte)
+    concurrency:
+      group: windows-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -34,3 +58,61 @@ jobs:
           name: syntonic-windows
           path: target/release/syntonic.exe
           if-no-files-found: error
+      - name: Instalador
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup --no-progress -y
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          & $iscc "/DVersion=${{ needs.version.outputs.version }}" "/DArch=x86_64" "/DBinary=$PWD\target\release\syntonic.exe" "/DOutputDir=$PWD\dist" packaging\windows\zapfast.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      # instala de verdad en una carpeta temporal antes de que alguien lo descargue
+      - name: Probar el instalador
+        shell: pwsh
+        run: |
+          $carpeta = "$env:RUNNER_TEMP\prueba"
+          $setup = (Get-ChildItem dist\*-setup.exe).FullName
+          $proceso = Start-Process $setup -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/DIR=$carpeta" -Wait -PassThru
+          if ($proceso.ExitCode -ne 0) { throw "el instalador termino con $($proceso.ExitCode)" }
+          foreach ($archivo in 'syntonic.exe', 'LICENSE', 'syntonic-installer.txt') {
+            if (-not (Test-Path "$carpeta\$archivo")) { throw "no se instalo $archivo" }
+          }
+          $salida = (& "$carpeta\syntonic.exe" --version | Out-String).Trim()
+          if ($salida -ne "syntonic ${{ needs.version.outputs.version }}") { throw "el ejecutable dice: $salida" }
+          Write-Host "instalado y responde: $salida"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: syntonic-instalador
+          path: dist/*-setup.exe
+          if-no-files-found: error
+
+  publicar:
+    needs: [version, build]
+    if: needs.version.outputs.publicar == 'si'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: publicar
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: syntonic-instalador
+          path: dist
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          (cd dist && sha256sum ./*-setup.exe | sed 's# \./# #' > checksums.txt)
+          notas="packaging/release-notes/syntonic-v$VERSION.md"
+          if [ ! -f "$notas" ]; then
+            echo "Syntonic $VERSION para Windows" > /tmp/notas.md
+            notas=/tmp/notas.md
+          fi
+          gh release create "v$VERSION" dist/* -R "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "Syntonic $VERSION" --notes-file "$notas"

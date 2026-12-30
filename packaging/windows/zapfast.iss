@@ -1,15 +1,7 @@
-﻿; No longer shipped: releases after 0.20.1 ship only the Windows Installer
-; package (zapfast.wxs), which takes over a copy this script installed.
-; test-installer.ps1 still builds it to make such a copy to take over.
-;
-; Windows installer built from a release binary with Inno Setup 6.3 or newer:
-;
-;   iscc /DVersion=0.1.0 /DArch=x86_64 /DBinary=...\zapfast.exe ^
-;        /DOutputDir=dist packaging\windows\zapfast.iss
-;
-; Arch matches the Rust target: x86_64 or aarch64. Installation uses the
-; current user's Programs folder and does not need administrator rights.
-; Updates close a running copy before replacing it.
+; instalador de Syntonic (Inno Setup 6) sin permisos de administrador
+; basado en el de ZapFast (MIT) y lo compila el flujo de GitHub asi
+;   iscc /DVersion=numero /DArch=x86_64 /DBinary=ejecutable /DOutputDir=carpeta zapfast-iss
+; (conserva el nombre del archivo de ZapFast para que los cambios del original se puedan traer)
 
 #ifndef Version
   #error Version must be defined on the ISCC command line
@@ -32,20 +24,19 @@
   #define InnoArch "x64compatible"
 #endif
 
-#define AppName "ZapFast"
-#define AppExeName "zapfast.exe"
+#define AppName "Syntonic"
+#define AppExeName "syntonic.exe"
 
 [Setup]
-; Never change: this is how Windows tells an update from a new program.
-AppId={{F2512314-384A-4002-9933-AB840FD01639}
+; no cambiar nunca (asi Windows sabe que es una actualizacion)
+AppId={{6FEEB2C8-7090-49E0-9ABD-AA8E7271C067}
 AppName={#AppName}
 AppVersion={#Version}
 AppVerName={#AppName} {#Version}
-AppPublisher=Carmine Paolino
-AppCopyright=© 2026 Carmine Paolino
-AppPublisherURL=https://zapfast.rocks
-AppSupportURL=https://github.com/crmne/zapfast/issues
-AppUpdatesURL=https://github.com/crmne/zapfast/releases
+AppPublisher=yexg08
+AppPublisherURL=https://github.com/yexg08/Syntonic
+AppSupportURL=https://github.com/yexg08/Syntonic/issues
+AppUpdatesURL=https://github.com/yexg08/Syntonic/releases
 DefaultDirName={localappdata}\Programs\{#AppName}
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
@@ -55,7 +46,7 @@ ArchitecturesInstallIn64BitMode={#InnoArch}
 MinVersion=10.0
 LicenseFile=..\..\LICENSE
 OutputDir={#OutputDir}
-OutputBaseFilename=zapfast-v{#Version}-{#Arch}-pc-windows-msvc-setup
+OutputBaseFilename=syntonic-v{#Version}-{#Arch}-pc-windows-msvc-setup
 SetupIconFile=zapfast.ico
 Compression=lzma2/max
 SolidCompression=yes
@@ -65,31 +56,23 @@ RestartApplications=no
 UninstallDisplayIcon={app}\{#AppExeName}
 VersionInfoVersion={#NumericVersion}.0
 
+[Languages]
+Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
+Name: "en"; MessagesFile: "compiler:Default.isl"
+
 [Tasks]
-Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Additional shortcuts:"; Flags: unchecked
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: "{#Binary}"; DestDir: "{app}"; Flags: ignoreversion
-; Updaters up to 0.16.5 relaunch the executable they were started from, so an
-; update begun as fastsapp.exe needs that file to come back (as Spotifast's
-; #582). The app deletes the copy once it starts as zapfast.exe with no update
-; running, and later updaters relaunch zapfast.exe themselves.
-Source: "{#Binary}"; DestDir: "{app}"; DestName: "fastsapp.exe"; Flags: ignoreversion
+Source: "{#Binary}"; DestDir: "{app}"; DestName: "{#AppExeName}"; Flags: ignoreversion
 Source: "..\..\README.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\..\THIRD-PARTY-NOTICES.md"; DestDir: "{app}"; Flags: ignoreversion
-
-Source: "zapfast-installer.txt"; DestDir: "{app}"; Flags: ignoreversion
-
-[InstallDelete]
-; AppId keeps upgrades in the existing installation directory. Remove the
-; previous shortcuts; fastsapp.exe is kept above for older updaters.
-Type: files; Name: "{autoprograms}\FastsApp.lnk"
-Type: files; Name: "{autodesktop}\FastsApp.lnk"
+Source: "syntonic-installer.txt"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExeName}"; AppUserModelID: "io.github.yexg08.syntonic"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExeName}"; Tasks: desktopicon; AppUserModelID: "io.github.yexg08.syntonic"
 
 [Run]
-Filename: "{app}\{#AppExeName}"; Description: "Launch {#AppName}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
